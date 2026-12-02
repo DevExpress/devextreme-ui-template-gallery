@@ -102,7 +102,7 @@ overrides:
   js-beautify>glob: ^14.0.2
   webpack-dev-server@<5.2.5: '>=5.2.5'
   ws@>=7.0.0 <7.5.13: ~7.5.13
-  ws@>=8.0.0 <8.21.1: ~8.21.1
+  ws@>=8.0.0 <8.21.1: ~8.23.0
 
 importers:
 
@@ -264,7 +264,7 @@ importers:
         version: 4.0.2
       openai:
         specifier: ^6.49.0
-        version: 6.49.0(ws@8.21.3)(zod@4.6.7)
+        version: 6.49.0(ws@8.23.1)(zod@4.6.7)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -376,7 +376,7 @@ importers:
         version: 4.0.2
       openai:
         specifier: ^6.49.0
-        version: 6.49.0(ws@8.21.3)(zod@4.6.7)
+        version: 6.49.0(ws@8.23.1)(zod@4.6.7)
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -529,7 +529,7 @@ importers:
         version: 4.0.2
       openai:
         specifier: ^6.49.0
-        version: 6.49.0(ws@8.21.3)(zod@4.6.7)
+        version: 6.49.0(ws@8.23.1)(zod@4.6.7)
       vue:
         specifier: ^3.5.43
         version: 3.5.43(typescript@5.6.3)
@@ -7764,7 +7764,7 @@ packages:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
       '@smithy/hash-node': '>=4.3.0 <5'
       '@smithy/signature-v4': '>=5.4.0 <6'
-      ws: ~8.21.1
+      ws: ~8.23.0
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-node':
@@ -9839,8 +9839,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -18304,9 +18304,9 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  openai@6.49.0(ws@8.21.3)(zod@4.6.7):
+  openai@6.49.0(ws@8.23.1)(zod@4.6.7):
     optionalDependencies:
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.7
 
   opencollective-postinstall@2.0.3: {}
@@ -20620,7 +20620,7 @@ snapshots:
       serve-index: 1.9.2
       tinyglobby: 0.2.17
       webpack-dev-middleware: 8.3.0(webpack@5.111.0(esbuild@0.28.1)(postcss@8.5.28))
-      ws: 8.21.3
+      ws: 8.23.1
     optionalDependencies:
       webpack: 5.111.0(esbuild@0.28.1)(postcss@8.5.28)
     transitivePeerDependencies:
@@ -20776,7 +20776,7 @@ snapshots:
 
   ws@7.5.13: {}
 
-  ws@8.21.3: {}
+  ws@8.23.1: {}
 
   wsl-utils@0.3.1:
     dependencies:
