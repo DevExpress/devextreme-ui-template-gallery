@@ -42,8 +42,8 @@ $theme-mode: null !default;
     --base-bg-darken-5: #{color.adjust($base-bg, $lightness: 0% - 5%)};
     --base-bg-darken-4: #{color.adjust($base-bg, $lightness: 0% - 4%)};
   } /* stylelint-disable-line at-rule-empty-line-before */ @else {
-    --base-bg-darken-5: var(--base-bg);
-    --base-bg-darken-4: var(--base-bg);
+    --base-bg-darken-5: var(--typography-bg);
+    --base-bg-darken-4: var(--typography-bg);
   }
 
   --side-panel-background: var(--base-bg-darken-5);
@@ -72,8 +72,8 @@ $theme-mode: null !default;
         $alpha: color.alpha($base-text-color) * 0.7
       )};
   } /* stylelint-disable-line at-rule-empty-line-before */ @else {
-    --background-gray-color: rgba(0, 0, 0, 0.04);
-    --base-text-color-alpha: rgba(0, 0, 0, 0.7);
+    --background-gray-color: color-mix(in srgb, var(--dx-color-text) 4%, transparent);
+    --base-text-color-alpha: color-mix(in srgb, var(--dx-color-text) 70%, transparent);
   }
 
   --texteditor-edit-color: var(--dx-texteditor-color-text, var(--dx-color-text));
@@ -94,7 +94,7 @@ $theme-mode: null !default;
   {
     --tooltip-danger-button-color: #{color.change($base-danger, $alpha: 0.1)};
   } /* stylelint-disable-line at-rule-empty-line-before */ @else {
-    --tooltip-danger-button-color: rgba(255, 0, 0, 0.1);
+    --tooltip-danger-button-color: color-mix(in srgb, var(--dx-color-danger) 10%, transparent);
   }
 
   @if meta.variable-exists('base-success') and
@@ -103,7 +103,7 @@ $theme-mode: null !default;
   {
     --tooltip-success-button-color: #{color.change($base-success, $alpha: 0.1)};
   } /* stylelint-disable-line at-rule-empty-line-before */ @else {
-    --tooltip-success-button-color: rgba(0, 128, 0, 0.1);
+    --tooltip-success-button-color: color-mix(in srgb, var(--dx-color-success) 10%, transparent);
   }
 
   --subtitle-text-color: var(--texteditor-label-color);
