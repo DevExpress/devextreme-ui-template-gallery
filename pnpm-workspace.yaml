@@ -17,18 +17,20 @@ overrides:
   "ip-address@<=10.3.0": ">=10.3.1"
   less@<4.8.1: ^4.8.1
   "minimatch@>=3.0.0 <3.1.4": 3.1.4
-  "minimatch@>=9.0.0 <9.0.6": ^10.2.3
+  "minimatch@>=9.0.0 <11.0.1": ^11.0.1
   "nth-check@<2.0.1": ~2.0.1
   "picomatch@>4.0.0": ^4.0.4
   "piscina@<5.1.5": ^5.1.5
   "postcss@<=8.5.22": ">=8.5.23"
+  "postcss-selector-parser@<7.1.6": ">=7.1.6"
   qs@>=6.11.1 <=6.15.1: ^6.15.2
   sass: 1.101.0
   "serialize-javascript@<=7.0.2": 7.0.3
   "socket.io-parser@>=4.0.0 <4.2.7": ">=4.2.7"
   tmp@<0.2.7: ^0.2.7
   uuid@<11.1.1: ^11.1.1
-  vite: 8.1.5
+  vite: 8.1.6
+  js-beautify>glob: ^14.0.2
   "webpack-dev-server@<5.2.5": ">=5.2.5"
   "ws@>=7.0.0 <7.5.13": ~7.5.13
   "ws@>=8.0.0 <8.21.1": ~8.21.1
@@ -44,23 +46,23 @@ allowBuilds:
 
 catalogs:
   angular:
-    devextreme-angular: ~26.1.5
-    "@angular-devkit/build-angular": ^22.1.4
-    "@angular-devkit/architect": ^0.2201.2
-    "@angular-devkit/schematics": ^22.1.2
-    "@angular/animations": ^22.1.2
-    "@angular/build": ^22.1.4
-    "@angular/cdk": ^22.1.2
-    "@angular/cli": ^22.1.4
-    "@angular/common": ^22.1.2
-    "@angular/compiler": ^22.1.2
-    "@angular/compiler-cli": ^22.1.2
-    "@angular/core": ^22.1.2
-    "@angular/forms": ^22.1.2
-    "@angular/platform-browser": ^22.1.2
-    "@angular/platform-browser-dynamic": ^22.1.2
-    "@angular/platform-server": ^22.1.0
-    "@angular/router": ^22.1.2
+    devextreme-angular: ~26.1.6
+    "@angular-devkit/build-angular": ^22.2.0
+    "@angular-devkit/architect": ^0.2202.0
+    "@angular-devkit/schematics": ^22.2.0
+    "@angular/animations": ^22.2.0
+    "@angular/build": ^22.2.0
+    "@angular/cdk": ^22.2.1
+    "@angular/cli": ^22.2.0
+    "@angular/common": ^22.2.0
+    "@angular/compiler": ^22.2.0
+    "@angular/compiler-cli": ^22.2.0
+    "@angular/core": ^22.2.0
+    "@angular/forms": ^22.2.0
+    "@angular/platform-browser": ^22.2.0
+    "@angular/platform-browser-dynamic": ^22.2.0
+    "@angular/platform-server": ^22.2.0
+    "@angular/router": ^22.2.0
     "@angular-eslint/builder": ^21.4.0
     "@angular-eslint/eslint-plugin": ^21.4.0
     "@angular-eslint/eslint-plugin-template": ^21.4.0
@@ -71,3 +73,9 @@ catalogs:
 
 minimumReleaseAgeExclude:
   - devextreme-cli
+  - devextreme-angular@26.1.6
+  - devextreme-dist@26.1.6
+  - devextreme-react@26.1.6
+  - devextreme-themebuilder@26.1.6
+  - devextreme-vue@26.1.6
+  - devextreme@26.1.6

@@ -52,15 +52,15 @@
     "stylelint-config-standard-scss": "^11.1.0",
     "stylelint-scss": "^5.3.2",
     "typescript": "~5.8.3",
-    "vue": "^3.5.41",
+    "vue": "^3.5.43",
     "vue-eslint-parser": "^9.4.3"
   },
   "dependencies": {
-    "devexpress-gantt": "^4.1.70",
-    "devextreme": "~26.1.5",
-    "devextreme-dist": "~26.1.5",
+    "devexpress-gantt": "^4.1.72",
+    "devextreme": "~26.1.6",
+    "devextreme-dist": "~26.1.6",
     "devextreme-schematics": "^1.17.0",
-    "devextreme-themebuilder": "~26.1.5",
+    "devextreme-themebuilder": "~26.1.6",
     "eslint-config-devextreme": "1.1.6",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8"
