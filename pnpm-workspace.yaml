@@ -32,7 +32,7 @@ overrides:
   vite: 8.1.6
   js-beautify>glob: ^14.0.2
   "webpack-dev-server@<5.2.5": ">=5.2.5"
-  "ws@>=7.0.0 <7.5.13": ~7.5.13
+  "ws@>=7.0.0 <7.5.13": ~8.23.0
   "ws@>=8.0.0 <8.21.1": ~8.21.1
 
 allowBuilds:
