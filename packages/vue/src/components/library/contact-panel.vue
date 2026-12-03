@@ -441,11 +441,13 @@ const navigateToDetails = () => {
 }
 </style>
 <style lang="scss">
-.dx-theme-fluent .light {
+.dx-theme-fluent .light,
+.dx-theme-fluent-next .light {
   --panel-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.08);
 }
 
-.dx-theme-fluent .dark {
+.dx-theme-fluent .dark,
+.dx-theme-fluent-next .dark {
   --panel-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.48);
 }
 </style>
