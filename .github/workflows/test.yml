@@ -34,69 +34,6 @@ jobs:
       run: pnpm run test
       working-directory: packages/metadata
 
-  testcafe:
-    name: ${{ matrix.ARGS.project }} - ${{ matrix.ARGS.page }} - ${{ matrix.theme.type }}
-    strategy:
-      fail-fast: false
-      matrix:
-        theme: [
-          { fullName: 'material.blue.light.compact', type: 'material', name: 'material.light' },
-        ]
-        ARGS: [
-          { project: 'angular', page: 'user-profile' },
-          { project: 'react', page: 'user-profile' },
-          { project: 'vue', page: 'user-profile' },
-        ]
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-
-    steps:
-    - name: Get sources
-      uses: actions/checkout@v6
-
-    - name: Install pnpm
-      uses: pnpm/action-setup@v6
-
-    - name: Use Node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version-file: '.node-version'
-        cache: 'pnpm'
-
-    - name: Install dependencies
-      run: pnpm install --frozen-lockfile
-
-    - name: Install Internal Packages
-      uses: DevExpress/github-actions/install-internal-package@install-internal-package
-      with:
-        install-dist: true
-
-    - name: Set theme
-      run: pnpm run set-theme ${{ matrix.theme.fullName }}
-
-    - name: Build
-      run: pnpm run build
-      working-directory: packages/${{ matrix.ARGS.project }}
-
-    - name: Start app
-      run: pnpm run start-apps --project ${{ matrix.ARGS.project }} --theme ${{ matrix.theme.name }}
-      working-directory: packages/testing
-
-    - name: Run tests
-      run: |
-        all_args="--project ${{ matrix.ARGS.project }} --page ${{ matrix.ARGS.page }} --quarantineMode true  --theme ${{ matrix.theme.name }}"
-        echo "$all_args"
-        pnpm run test-testcafe $all_args
-      working-directory: packages/testing
-
-    - name: Copy screenshots artifacts
-      if: ${{ failure() }}
-      uses: actions/upload-artifact@v7
-      with:
-        name: screenshots-${{ matrix.ARGS.project }}-${{ matrix.ARGS.page }}-${{ matrix.theme.fullName }}
-        path: ${{ github.workspace }}/packages/testing/testing/artifacts/compared-screenshots/*
-        if-no-files-found: ignore
-
   playwright:
     name: playwright - ${{ matrix.project }} - fluent
     strategy:
@@ -182,20 +119,3 @@ jobs:
           exit 1
         fi
       working-directory: packages/testing
-
-  merge-artifacts:
-    runs-on: ubuntu-latest
-    needs: testcafe
-    if: ${{ failure() }}
-    strategy:
-      matrix:
-        project: [ 'angular', 'react', 'vue' ]
-
-    steps:
-      - name: Merge screenshot artifacts
-        uses: actions/upload-artifact/merge@v7
-        continue-on-error: true
-        with:
-          name: screenshots-${{ matrix.project }}
-          pattern: screenshots-${{ matrix.project }}-*
-          delete-merged: true
