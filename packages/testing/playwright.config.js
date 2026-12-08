@@ -1,12 +1,14 @@
 import { existsSync } from 'fs';
 import { createRequire } from 'module';
 import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig } from '@playwright/test';
-import { testingDirectory } from './dirs.config.js';
 import { packages } from './config.js';
 
-// The tests read the project and the theme from the environment, the way the TestCafe runner
-// passed them. Workers load this file too, so the defaults reach them as well.
+const testingDirectory = dirname(fileURLToPath(import.meta.url));
+
+// The tests read the project and the theme from the `project` and `theme` environment variables.
+// Workers load this file too, so the defaults reach them as well.
 process.env.project = process.env.project || 'react';
 process.env.theme = process.env.theme || 'fluent.light';
 
