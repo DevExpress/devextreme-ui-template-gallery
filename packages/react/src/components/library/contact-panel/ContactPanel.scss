@@ -8,11 +8,13 @@
   --contact-side-panel-width: 100vw;
 }
 
-.dx-theme-fluent .light .panel.open {
+.dx-theme-fluent .light .panel.open,
+.dx-theme-fluent-next .light .panel.open {
   box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.08);
 }
 
-.dx-theme-fluent .dark .panel.open {
+.dx-theme-fluent .dark .panel.open,
+.dx-theme-fluent-next .dark .panel.open {
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.48);
 }
 

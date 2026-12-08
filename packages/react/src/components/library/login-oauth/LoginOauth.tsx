@@ -1,20 +1,10 @@
-import React, { useContext } from 'react';
+import React from 'react';
 
-import Button, { ButtonTypes } from 'devextreme-react/button';
-
-import { ThemeContext } from '../../../theme/theme';
+import Button from 'devextreme-react/button';
 
 import './LoginOauth.scss';
 
-function getButtonStylingMode(
-  theme: string | undefined
-): ButtonTypes.ButtonStyle {
-  return theme === 'dark' ? 'outlined' : 'contained';
-}
-
 export const LoginOauth = () => {
-  const themeContext = useContext(ThemeContext);
-
   return (
     <div className='oauth-button-container'>
       <p>or</p>
@@ -22,13 +12,13 @@ export const LoginOauth = () => {
         width='100%'
         icon='icons/google-logo.svg'
         text='Sign In with Google'
-        stylingMode={getButtonStylingMode(themeContext?.theme)}
+        stylingMode='outlined'
       />
       <Button
         width='100%'
         icon='icons/microsoft-logo.svg'
         text='Sign In with Microsoft'
-        stylingMode={getButtonStylingMode(themeContext?.theme)}
+        stylingMode='outlined'
       />
     </div>
   );

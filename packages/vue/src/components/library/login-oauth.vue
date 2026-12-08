@@ -5,28 +5,19 @@
       width="100%"
       icon="icons/google-logo.svg"
       text="Sign In with Google"
-      :styling-mode="buttonStylingMode"
+      styling-mode="outlined"
     />
     <dx-button
       width="100%"
       icon="icons/microsoft-logo.svg"
       text="Sign In with Microsoft"
-      :styling-mode="buttonStylingMode"
+      styling-mode="outlined"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import DxButton, { DxButtonTypes } from 'devextreme-vue/button';
-import { themeService } from '@/theme/theme-service';
-
-const { currentTheme } = themeService;
-
- 
-const buttonStylingMode = computed<DxButtonTypes.ButtonStyle>(() => {
-  return currentTheme.value === 'dark' ? 'outlined' : 'contained';
-});
+import DxButton from 'devextreme-vue/button';
 
 </script>
 

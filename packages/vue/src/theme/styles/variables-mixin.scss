@@ -21,7 +21,7 @@ $theme-mode: null !default;
   } @else {
     --dark-warning-color: var(--warning-color);
   }
-  --typography-bg: var(--base-bg);
+  --typography-bg: var(--dx-typography-bg, var(--base-bg));
 
   @if meta.variable-exists('base-typography-bg') {
     --typography-bg: var(--dx-color-main-bg);
@@ -40,8 +40,8 @@ $theme-mode: null !default;
     --base-bg-darken-5: #{color.adjust($base-bg, $lightness: -5%)};
     --base-bg-darken-4: #{color.adjust($base-bg, $lightness: -4%)};
   } @else {
-    --base-bg-darken-5: var(--base-bg);
-    --base-bg-darken-4: var(--base-bg);
+    --base-bg-darken-5: var(--typography-bg);
+    --base-bg-darken-4: var(--typography-bg);
   }
 
   --card-background: var(--base-bg);
@@ -61,9 +61,9 @@ $theme-mode: null !default;
   @if meta.variable-exists('base-text-color') and $base-text-color != null {
     --background-gray-color: #{color.change($base-text-color, $alpha: 0.04)};
   } @else {
-    --background-gray-color: rgba(0, 0, 0, 0.04);
+    --background-gray-color: color-mix(in srgb, var(--dx-color-text) 4%, transparent);
   }
-  --texteditor-edit-color: var(--dx-texteditor-color-text);
+  --texteditor-edit-color: var(--dx-texteditor-color-text, var(--dx-color-text));
   --texteditor-label-color: var(--dx-texteditor-color-label);
   @if meta.variable-exists('base-text-color') and $base-text-color != null {
     --base-text-color-alpha: #{rgba(
@@ -71,7 +71,7 @@ $theme-mode: null !default;
         color.alpha($base-text-color) * 0.7
       )};
   } @else {
-    --base-text-color-alpha: rgba(0, 0, 0, 0.7);
+    --base-text-color-alpha: color-mix(in srgb, var(--dx-color-text) 70%, transparent);
   }
   --toolbar-margin-bottom: var(--content-padding);
   --subtitle-text-color: var(--texteditor-label-color);
@@ -84,16 +84,16 @@ $theme-mode: null !default;
   );
   --popup-toolbar-item-spacing: var(--dx-popup-toolbar-item-padding-inline);
   --drop-down-gnrc-button-height: var(--dx-component-height);
-  --theme-padding: var(--dx-button-padding-inline);
+  --theme-padding: var(--dx-button-padding-inline, var(--dx-list-item-padding-inline));
   @if meta.variable-exists('base-danger') and $base-danger != null {
     --tooltip-danger-button-color: #{color.change($base-danger, $alpha: 0.1)};
   } @else {
-    --tooltip-danger-button-color: rgba(255, 0, 0, 0.1);
+    --tooltip-danger-button-color: color-mix(in srgb, var(--dx-color-danger) 10%, transparent);
   }
   @if meta.variable-exists('base-success') and $base-success != null {
     --tooltip-success-button-color: #{color.change($base-success, $alpha: 0.1)};
   } @else {
-    --tooltip-success-button-color: rgba(0, 128, 0, 0.1);
+    --tooltip-success-button-color: color-mix(in srgb, var(--dx-color-success) 10%, transparent);
   }
   --button-height-theme-difference: calc(
     (var(--theme-padding) - 10px) / 3
