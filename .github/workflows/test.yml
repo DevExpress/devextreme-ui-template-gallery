@@ -52,14 +52,12 @@ jobs:
           { project: 'angular', page: 'analytics-sales-analysis' },
           { project: 'angular', page: 'analytics-geography' },
           { project: 'angular', page: 'user-profile' },
-          { project: 'angular', page: 'auth-pages' },
           { project: 'react', page: 'crm-contact-details' },
           { project: 'react', page: 'crm-contact-list' },
           # { project: 'react', page: 'planning-task-details' }, # Title width is different (screen width 400). Menu stays opened
           { project: 'react', page: 'planning-task-list' },
           { project: 'react', page: 'planning-scheduler' },
           { project: 'react', page: 'analytics-dashboard' },
-          { project: 'react', page: 'auth-pages' },
           # { project: 'react', page: 'analytics-geography' }, # Menu contents disappear after item click (screen width 400)
           # { project: 'vue', page: 'crm-contact-details' }, No selector for Toolbar item on mobile device(bug)
           { project: 'react', page: 'analytics-sales-analysis' },
@@ -71,7 +69,6 @@ jobs:
           { project: 'vue', page: 'analytics-dashboard' },
           { project: 'vue', page: 'analytics-sales-analysis' },
           { project: 'vue', page: 'analytics-geography' },
-          { project: 'vue', page: 'auth-pages' },
           { project: 'vue', page: 'user-profile' },
         ]
     runs-on: ubuntu-latest
@@ -123,6 +120,92 @@ jobs:
         name: screenshots-${{ matrix.ARGS.project }}-${{ matrix.ARGS.page }}-${{ matrix.theme.fullName }}
         path: ${{ github.workspace }}/packages/testing/testing/artifacts/compared-screenshots/*
         if-no-files-found: ignore
+
+  playwright:
+    name: playwright - ${{ matrix.project }} - fluent
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ 'angular', 'react', 'vue' ]
+    runs-on: ubuntu-latest
+    # The image pins the browser and the system libraries the etalons are rendered with.
+    # Its version must match @playwright/test in packages/testing.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    timeout-minutes: 40
+
+    steps:
+    - name: Get sources
+      uses: actions/checkout@v6
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@v6
+
+    - name: Use Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version-file: '.node-version'
+        cache: 'pnpm'
+
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Install Internal Packages
+      uses: DevExpress/github-actions/install-internal-package@install-internal-package
+      with:
+        install-dist: true
+
+    - name: Set theme
+      run: pnpm run set-theme fluent.blue.light
+
+    - name: Build
+      run: pnpm run build
+      working-directory: packages/${{ matrix.project }}
+
+    - name: List committed etalons
+      run: ls e2e/etalons > "$RUNNER_TEMP/committed-etalons.txt" 2>/dev/null || true
+      working-directory: packages/testing
+
+    - name: Run tests
+      run: pnpm run test-playwright
+      working-directory: packages/testing
+      env:
+        project: ${{ matrix.project }}
+        theme: fluent.light
+
+    # A missing etalon is written to e2e/etalons; a mismatch leaves the actual, expected and
+    # diff images in test-results.
+    - name: Collect new etalons
+      if: ${{ always() }}
+      run: |
+        mkdir -p new-etalons
+        ls e2e/etalons 2>/dev/null | grep -vxF -f "$RUNNER_TEMP/committed-etalons.txt" | while read -r file; do
+          cp "e2e/etalons/$file" new-etalons/
+        done
+      working-directory: packages/testing
+
+    - name: Upload new etalons and results
+      if: ${{ always() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: playwright-${{ matrix.project }}
+        path: |
+          packages/testing/new-etalons
+          packages/testing/test-results
+          packages/testing/playwright-report
+        if-no-files-found: ignore
+
+    # A test whose etalon was missing writes it and passes, so the job fails here instead: the
+    # new etalons have to be committed.
+    - name: Fail on new etalons
+      if: ${{ always() }}
+      run: |
+        if [ -n "$(ls -A new-etalons)" ]; then
+          echo "::error::New etalons were recorded. Commit them from the playwright-${{ matrix.project }} artifact."
+          exit 1
+        fi
+      working-directory: packages/testing
 
   merge-artifacts:
     runs-on: ubuntu-latest

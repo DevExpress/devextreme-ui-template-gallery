@@ -27,5 +27,8 @@ packages/service/.vs
 packages/testing/pids.json
 packages/testing/screenshots
 packages/testing/testing
+packages/testing/test-results
+packages/testing/playwright-report
+packages/testing/new-etalons
 .env
 swa-cli.config.json
