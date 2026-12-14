@@ -3,9 +3,13 @@ name: Deploy
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   set-matrix:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -24,6 +28,9 @@ jobs:
     needs: set-matrix
     name: Build applications
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     env:
       CI: false
     strategy:
@@ -74,6 +81,9 @@ jobs:
   build-shell:
     name: Build shell
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
 
     steps:
     - name: Get sources
@@ -125,6 +135,8 @@ jobs:
     name: Deploy
     needs: [merge-artifacts]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Get sources
