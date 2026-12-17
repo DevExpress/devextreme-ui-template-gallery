@@ -273,7 +273,6 @@ export class PlanningSchedulerComponent implements OnInit {
   deleteSelectedAppointment(appointmentData: AgendaDateRef) {
     const appointment = this.selectedAppointment?.data;
     if (appointment) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       this.schedulerRef?.instance.deleteAppointment(appointment as any);
     }
     this.tooltipRef?.instance.hide();

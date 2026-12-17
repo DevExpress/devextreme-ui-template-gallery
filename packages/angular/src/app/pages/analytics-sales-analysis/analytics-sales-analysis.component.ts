@@ -58,7 +58,6 @@ export class AnalyticsSalesAnalysisComponent implements OnInit {
 
   customRange = analyticsPanelItems[5].value.split('/').map((d) => new Date(d));
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onRangeChanged = ({ value: dates }: any) => {
     const [startDate, endDate] = dates.map((date: Date) =>
       formatDate(date, 'yyyy-MM-dd', 'en')

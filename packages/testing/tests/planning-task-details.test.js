@@ -32,7 +32,7 @@ const setEmbedded = async (t, embed, screenMode) => {
 
       test(`Planning task details form (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
 
@@ -47,7 +47,7 @@ const setEmbedded = async (t, embed, screenMode) => {
       test(`Planning task details Form (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
         await t.wait(1000);
@@ -67,7 +67,7 @@ const setEmbedded = async (t, embed, screenMode) => {
         if (screenMode[0] === 400) return;
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
 

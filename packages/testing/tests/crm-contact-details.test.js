@@ -39,7 +39,7 @@ const xtest = () => {};
       xtest(`Crm contact details (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond, true);
         await setTheme(t, themeMode);
 
@@ -58,7 +58,7 @@ const xtest = () => {};
       xtest(`Crm contact details Form (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
 
@@ -78,7 +78,7 @@ const xtest = () => {};
         if (screenMode[0] === 400) return;
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
         await forceResizeRecalculation(t, screenMode);
@@ -102,7 +102,7 @@ const xtest = () => {};
         if (screenMode[0] === 400) return;
         const nameTabs = ['Tasks', 'Activities', 'Opportunities', 'Notes', 'Messages'];
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, setEmbedded, screenMode, timeoutSecond);
         await setTheme(t, themeMode);
         await forceResizeRecalculation(t, screenMode);
