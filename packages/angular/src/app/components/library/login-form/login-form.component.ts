@@ -5,9 +5,9 @@ import { Router, RouterModule } from '@angular/router';
 import { LoginOauthComponent } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
+import { DxButtonModule } from 'devextreme-angular/ui/button';
 import notify from 'devextreme/ui/notify';
-import { AuthService, defaultUser, ThemeService } from 'src/app/services';
+import { AuthService, defaultUser } from 'src/app/services';
 
 type LoginFormData = {
   email: string;
@@ -37,16 +37,10 @@ export class LoginFormComponent {
 
   private router = inject(Router);
 
-  private themeService = inject(ThemeService);
-
   formData = signal<LoginFormData>({
     email: defaultUser.email ?? '',
     password: 'password',
   });
-
-  btnStylingMode = signal<DxButtonTypes.ButtonStyle>(
-    this.themeService.getCurrentTheme() === 'dark' ? 'outlined' : 'contained',
-  );
 
   passwordMode = 'password';
 
@@ -57,12 +51,6 @@ export class LoginFormComponent {
     stylingMode: 'filled',
     mode: this.passwordMode,
   };
-
-  constructor() {
-    this.themeService.isDark.subscribe((value: boolean) => {
-      this.btnStylingMode.set(value ? 'outlined' : 'contained');
-    });
-  }
 
   async onSubmit(e: Event) {
     e.preventDefault();

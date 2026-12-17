@@ -1,6 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
-import { ThemeService } from '../../../services/theme.service';
+import { Component } from '@angular/core';
+import { DxButtonModule } from 'devextreme-angular/ui/button';
 
 @Component({
   selector: 'app-login-oauth',
@@ -10,16 +9,4 @@ import { ThemeService } from '../../../services/theme.service';
     DxButtonModule
   ]
 })
-export class LoginOauthComponent {
-  private themeService = inject(ThemeService);
-
-  btnStylingMode = signal<DxButtonTypes.ButtonStyle>(
-    this.themeService.getCurrentTheme() === 'dark' ? 'outlined' : 'contained',
-  );
-
-  constructor() {
-    this.themeService.isDark.subscribe((value: boolean) => {
-      this.btnStylingMode.set(value ? 'outlined' : 'contained');
-    });
-  }
-}
+export class LoginOauthComponent {}

@@ -226,11 +226,12 @@
   font-family: 'Inter', sans-serif;
 }
 
-.dx-theme-fluent {
-  .dx-widget {
-    font-family: 'Inter', sans-serif;
-  }
+.dx-theme-fluent .dx-widget {
+  font-family: 'Inter', sans-serif;
+}
 
+.dx-theme-fluent,
+.dx-theme-fluent-next {
   .light .dx-drawer-panel-content {
     box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.08);
   }

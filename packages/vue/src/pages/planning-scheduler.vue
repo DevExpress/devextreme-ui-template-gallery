@@ -387,7 +387,14 @@ function deleteSelectedAppointment(appointmentData: AppointmentData) {
         }
 
         .dx-scheduler-appointment-content {
-          color: #333;
+          color: var(--dxds-color-content-static-light, #333);
+        }
+
+        .dx-scheduler-agenda {
+          .dx-scheduler-appointment-content,
+          .dx-scheduler-appointment-recurrence-icon {
+            color: var(--base-text-color);
+          }
         }
 
         .dx-scheduler-work-space {

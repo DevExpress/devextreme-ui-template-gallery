@@ -89,7 +89,8 @@ function handleDropDownButtonContentReady({ component }: {component: typeof DxDr
         height: 100%;
       }
 
-      .dx-theme-fluent & {
+      .dx-theme-fluent &,
+      .dx-theme-fluent-next & {
         width: auto;
         height: 100%;
       }
