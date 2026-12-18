@@ -1,5 +1,5 @@
- 
 declare module '*.vue' {
-  import type { DefineComponent } from 'vue'
-  export const component: DefineComponent<{}, {}, any>
+  import type { DefineComponent } from 'vue';
+
+  export const component: DefineComponent<object, object, unknown>;
 }

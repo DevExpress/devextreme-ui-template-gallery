@@ -191,15 +191,13 @@ import { formEditorProps, formSelectBoxProps } from '@/shared/form-editor-config
 import { US_STATES } from '@/shared/constants';
 import DxLoadPanel from 'devextreme-vue/load-panel';
 import { Contact, contactStatusList } from '@/types/contact';
-import { themeService } from '@/theme/theme-service';
+import { isFluent } from '@/theme/theme-service';
 import FormPhoto from '@/components/utils/form-photo.vue';
 import FormTextbox from '@/components/utils/form-textbox.vue';
 import StatusSelectBox from '@/components/library/status-select-box.vue';
 import ToolbarForm from '@/components/utils/toolbar-form.vue';
 
 const emptyContact = { state: { stateShort: '' } } as Contact;
-
-const { isFluent } = themeService;
 
 const props = withDefaults(defineProps<{
   isLoading: boolean,
@@ -218,23 +216,23 @@ const zipCodeValidator = { type: 'pattern', pattern: /^\d{5}$/, message: 'Zip is
 
 watch(
   () => props.contactData,
-  (contactDataNew: Contact| null) => {
-    contactDataRef.value = contactDataNew || emptyContact;
+  (contactDataNew: Contact | null) => {
+    contactDataRef.value = contactDataNew ?? emptyContact;
   },
 );
 
-function startEdit() {
+function startEdit(): void {
   contactDataSaved = { ...contactDataRef.value };
   isEditing.value = true;
 }
 
-function handleSaveClick({ validationGroup }) {
+function handleSaveClick({ validationGroup }): void {
   if (validationGroup.validate().isValid) {
     isEditing.value = false;
   }
 }
 
-function cancelEdit() {
+function cancelEdit(): void {
   contactDataRef.value = contactDataSaved;
   isEditing.value = false;
 }

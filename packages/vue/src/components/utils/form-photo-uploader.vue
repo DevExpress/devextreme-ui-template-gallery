@@ -29,11 +29,11 @@ import { DxFileUploader } from 'devextreme-vue/file-uploader';
 const isDropZoneActive = ref(false);
 const dropzone = ref<InstanceType<typeof HTMLElement>>();
 
-const onDropZoneEnter = (e: {dropZoneElement: HTMLElement}) => {
+const onDropZoneEnter = (e: { dropZoneElement: HTMLElement }): void => {
   if (e.dropZoneElement === dropzone.value) { isDropZoneActive.value = true; }
 };
 
-const onDropZoneLeave = (e: {dropZoneElement: HTMLElement}) => {
+const onDropZoneLeave = (e: { dropZoneElement: HTMLElement }): void => {
   if (e.dropZoneElement === dropzone.value) { isDropZoneActive.value = false; }
 };
 </script>

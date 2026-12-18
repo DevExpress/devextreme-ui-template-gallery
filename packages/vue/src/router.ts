@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHashHistory, type RouteComponent } from 'vue-router';
 import defaultLayout from '@/layouts/side-nav-outer-toolbar.vue';
 import simpleLayout from '@/layouts/single-card.vue';
 import { authInfo } from '@/auth';
@@ -18,8 +18,7 @@ import ResetPasswordForm from '@/pages/reset-password-form.vue';
 import UserProfile from '@/pages/user-profile.vue';
 
 function loadAuthComponent(ComponentFileName: string) {
-   
-  return () => import (/* webpackChunkName: "auth" */ `@/components/library/${ComponentFileName}.vue`);
+  return (): Promise<RouteComponent> => import(/* webpackChunkName: "auth" */ `@/components/library/${ComponentFileName}.vue`);
 }
 
 export const router = createRouter({

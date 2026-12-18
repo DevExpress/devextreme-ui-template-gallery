@@ -124,7 +124,7 @@ const formData = reactive({
   password: '',
 });
 
-const onSubmit = async () => {
+const onSubmit = async (): Promise<void> => {
   const { email, password } = formData;
   loading.value = true;
 
@@ -132,13 +132,13 @@ const onSubmit = async () => {
   loading.value = false;
 
   if (result.isOk) {
-    router.push(props.buttonLink);
+    void router.push(props.buttonLink);
   } else {
     notify(result.message, 'error', 2000);
   }
 };
 
-function confirmPassword(e: {value: ''}) {
+function confirmPassword(e: { value: '' }): boolean {
   return e.value === formData.password;
 }</script>
 

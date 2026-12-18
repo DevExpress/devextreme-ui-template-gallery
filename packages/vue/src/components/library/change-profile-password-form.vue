@@ -79,23 +79,23 @@ const confirmPasswordValidators: (typeof DxValidationRule)[] = [
   },
 ];
 
-function changeVisibleState(value: boolean) {
+function changeVisibleState(value: boolean): void {
   visibleState.value = value;
   emit('update:visible', value);
 }
 
-function onFieldChanged() {
+function onFieldChanged(): void {
   const formValues = Object.entries(formData);
 
   isSaveDisabled.value = !formPopup.value?.isValid() || formValues.length !== 3
     || !!formValues.find(([, value]) => !value);
 }
 
-function close() {
+function close(): void {
   emit('update:visible', false);
 }
 
-function saveNewPassword() {
+function saveNewPassword(): void {
   notify({ message: 'Password Changed', position: { at: 'bottom center', my: 'bottom center' } }, 'success');
   close();
 }

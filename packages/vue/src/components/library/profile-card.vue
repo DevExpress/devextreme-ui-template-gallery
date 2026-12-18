@@ -89,8 +89,8 @@ const computedCardData = reactive({ ...props.cardData });
 const computedItems = computed(() => props.items);
 const form = ref<InstanceType<typeof DxForm> | null>(null);
 
-function onFieldChange<T extends keyof Profile>(fieldName: T, value: Profile[T]) {
-  const { isValid } = form.value?.instance.validate() || {};
+function onFieldChange<T extends keyof Profile>(fieldName: T, value: Profile[T]): void {
+  const { isValid } = form.value?.instance.validate() ?? {};
 
   if (!isValid) {
     return;

@@ -52,7 +52,7 @@ const props = withDefaults(
     width?: number,
     height?: string | number,
     wrapperAttr?: SimpleObject,
-}>(),
+  }>(),
   {
     isSaveDisabled: false,
     width: 480,
@@ -67,7 +67,7 @@ const emit = defineEmits(['save', 'update:visible']);
 
 const visibleState = ref(props.visible);
 
-function getWrapperAttr(attrs: Record<string, unknown>) {
+function getWrapperAttr(attrs: Record<string, unknown>): { class: string } {
   const wrapperAttr = { class: '', ...attrs };
   wrapperAttr.class += ' form-popup';
   return wrapperAttr;
@@ -91,29 +91,29 @@ watch(
   },
 );
 
-const close = () => {
+const close = (): void => {
   visibleState.value = false;
   validationGroup.value?.instance.reset();
   emit('update:visible', false);
 };
 
-const save = () => {
+const save = (): void => {
   if (validationGroup.value?.instance.validate().isValid) {
     close();
     emit('save');
   }
 };
 
-const cancel = () => {
+const cancel = (): void => {
   close();
 };
 
-function onHidden() {
+function onHidden(): void {
   validationGroup.value?.instance.reset();
   close();
 }
 
-function isValid() {
+function isValid(): boolean | undefined {
   return validationGroup.value?.instance.validate().isValid;
 }
 

@@ -95,7 +95,7 @@ import {
   DxToolbar,
   DxItem as DxToolbarItem,
 } from 'devextreme-vue/toolbar';
- 
+
 import { getContact } from 'dx-template-gallery-data';
 import type { Contact } from '@/types/contact';
 
@@ -103,14 +103,14 @@ import ContactForm from '@/components/library/contact-form.vue';
 import ContactCards from '@/components/utils/contact-cards.vue';
 
 const DEFAULT_CONTACT_ID = 12;
-let contactId: number;
+let contactId: number | null = null;
 const contactName = ref('');
 const contactData = ref<Contact>();
 const isLoading = ref(false);
 const router = useRouter();
 const route = useRoute();
 
-async function loadData() {
+async function loadData(): Promise<void> {
   isLoading.value = true;
   const queryId = Number(route.query.id);
   contactId = queryId || DEFAULT_CONTACT_ID;
@@ -121,16 +121,16 @@ async function loadData() {
   isLoading.value = false;
 }
 
-const refresh = () => {
-  loadData();
+const refresh = (): void => {
+  void loadData();
 };
 
-const navigateBack = () => {
+const navigateBack = (): void => {
   router.go(-1);
 };
 
 onMounted(() => {
-  loadData();
+  void loadData();
 });
 
 const copyOptions = {

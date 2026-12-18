@@ -40,8 +40,8 @@
 </template>
 
 <script setup lang="ts">
- 
-import * as mapsData from 'devextreme-dist/js/vectormap-data/usa.js';
+
+import * as mapsData from 'devextreme-dist/js/vectormap-data/usa';
 import {
   DxVectorMap, DxLayer, DxSource, DxLegend, DxTooltip, DxVectorMapTypes,
 } from 'devextreme-vue/vector-map';
@@ -55,13 +55,15 @@ const props = defineProps<{
 
 const usaMap = mapsData.usa;
 
-const customizeTooltip = (arg: MapLayerElement) => ({
+const customizeTooltip = (arg: MapLayerElement): { text: string } => ({
   text: arg.layer.type === 'marker' ? arg.attribute('tooltip') : '',
 });
 
-const customizeLegendText = (arg: { index: number }) => ['< 80000$', '80000$ to 100000$', '100000$ to 400000$', '> 400000$'][arg.index];
+const customizeLegendText = (arg: { index: number }): string => ['< 80000$', '80000$ to 100000$', '100000$ to 400000$', '> 400000$'][arg.index];
 
-const customizeItems = (items: Array<DxVectorMapTypes.LegendItem>) => items.reverse();
+const customizeItems = (
+  items: DxVectorMapTypes.LegendItem[],
+): DxVectorMapTypes.LegendItem[] => items.reverse();
 </script>
 
 <style scoped lang="scss">

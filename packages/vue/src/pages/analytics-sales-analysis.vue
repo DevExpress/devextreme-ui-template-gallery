@@ -62,15 +62,17 @@ const groupByPeriods = ['Day', 'Month'];
 
 const loading = ref<boolean>(true);
 
-const performancePeriodChange = async (e: DxDropDownButtonTypes.SelectionChangedEvent) => {
+const performancePeriodChange = async (
+  e: DxDropDownButtonTypes.SelectionChangedEvent,
+): Promise<void> => {
   loading.value = true;
   salesByDateAndCategory.value = await getSalesByOrderDate(e.item.toLowerCase());
   loading.value = false;
 };
 
-const onRangeChanged = async (e: { value: [Date, Date] } | [Date, Date]) => {
+const onRangeChanged = async (e: { value: [Date, Date] } | [Date, Date]): Promise<void> => {
   const dates = Array.isArray(e) ? e : e.value;
-  visualRange.value = dates as [Date, Date];
+  visualRange.value = dates;
   loading.value = true;
   salesByCategory.value = await getSalesByCategory(
     ...dates.map((date) => formatDate(date, 'yyyy-MM-dd')),
@@ -78,7 +80,7 @@ const onRangeChanged = async (e: { value: [Date, Date] } | [Date, Date]) => {
   loading.value = false;
 };
 
-const loadData = async (groupBy: string) => {
+const loadData = async (groupBy: string): Promise<void> => {
   loading.value = true;
   const [startDate, endDate] = analyticsPanelItems[4].value.split('/');
 
@@ -92,8 +94,8 @@ const loadData = async (groupBy: string) => {
 
 onMounted(() => {
   visualRange.value = customRange;
-  onRangeChanged(customRange);
-  loadData(groupByPeriods[1].toLowerCase());
+  void onRangeChanged(customRange);
+  void loadData(groupByPeriods[1].toLowerCase());
 });
 </script>
 

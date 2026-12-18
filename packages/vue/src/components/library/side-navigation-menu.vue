@@ -34,8 +34,7 @@ const router = useRouter();
 
 const isLargeScreen = sizes()['screen-large'];
 const items: SideNavigationItem[] = navigation.map((item) => {
-  if (item.path && !(/^\//.test(item.path))) {
-     
+  if (item.path && !item.path.startsWith('/')) {
     item.path = `/${item.path}`;
   }
   return { ...item, expanded: isLargeScreen };
@@ -49,21 +48,21 @@ const props = defineProps<{
 
 const emit = defineEmits(['click']);
 
-function forwardClick(...args: unknown[]) {
+function forwardClick(...args: unknown[]): void {
   emit('click', args);
 }
 
-function handleItemClick(e: DxTreeViewTypes.ItemClickEvent<SideNavigationItem>) {
+function handleItemClick(e: DxTreeViewTypes.ItemClickEvent<SideNavigationItem>): void {
   if (!e.itemData?.path || props.compactMode) {
     return;
   }
-  router.push(e.itemData.path);
+  void router.push(e.itemData.path);
 
   e.event?.stopPropagation();
 }
 
-function updateSelection() {
-  if (!treeViewRef.value || !treeViewRef.value.instance) {
+function updateSelection(): void {
+  if (!treeViewRef.value?.instance) {
     return;
   }
 
@@ -89,7 +88,7 @@ watch(
       treeViewRef.value?.instance.collapseAll();
     } else {
       updateSelection();
-      treeViewRef.value?.instance.expandItem(route.path);
+      void treeViewRef.value?.instance.expandItem(route.path);
     }
   },
 );

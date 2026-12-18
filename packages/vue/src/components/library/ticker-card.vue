@@ -47,10 +47,10 @@ const props = withDefaults(
   },
 );
 
-const totalCount = computed(() => ((props.data as unknown as Array<{[key:string]: number}>) || [])
+const totalCount = computed(() => ((props.data as unknown as { [key:string]: number }[]) || [])
   .reduce((result: number, { value, total }) => result + (value || total || 0), 0));
 
-const getIconClass = () => props.tone || (props.percentage > 0 ? 'positive' : 'negative');
+const getIconClass = (): string => props.tone || (props.percentage > 0 ? 'positive' : 'negative');
 </script>
 
 <style scoped lang="scss">

@@ -8,7 +8,7 @@ const themePrefix = 'theme-';
 
 type Theme = typeof themes[number];
 
-function getNextTheme(theme?: Theme) {
+function getNextTheme(theme?: Theme): Theme {
   return themes[themes.indexOf(theme as Theme) + 1] || themes[0];
 }
 
@@ -18,7 +18,7 @@ function getCurrentTheme(): Theme {
 
 const prefixes = ['theme-dx-', 'variables-'];
 
-const loadStylesImports = async () => {
+const loadStylesImports = async (): Promise<void> => {
   await Promise.all([
     ...prefixes.flatMap((prefix) => [
       import(`./styles/${prefix}dark.scss`),
@@ -29,22 +29,18 @@ const loadStylesImports = async () => {
 
 function isThemeStyleSheet(styleSheet: CSSStyleSheet, theme: Theme): boolean {
   const themeMarker = `${themePrefix}${theme}`;
-  // @ts-ignore - Vite env check
   if (import.meta.env.PROD) {
     return !!styleSheet?.href?.includes(`${themeMarker}`);
-  } else {
-    try {
-      const rules = Array.from(styleSheet.cssRules || []);
-      return !!rules.find((rule) =>
-        (rule as CSSStyleRule)?.selectorText?.includes(`.${themeMarker}`),
-      );
-    } catch (e) {
-      return false;
-    }
+  }
+  try {
+    const rules = Array.from(styleSheet.cssRules || []);
+    return !!rules.find((rule) => (rule as CSSStyleRule)?.selectorText?.includes(`.${themeMarker}`));
+  } catch {
+    return false;
   }
 }
 
-function switchThemeStyleSheets(enabledTheme: Theme) {
+function switchThemeStyleSheets(enabledTheme: Theme): void {
   const disabledTheme = getNextTheme(enabledTheme);
 
   Array.from<CSSStyleSheet>(document.styleSheets).forEach((styleSheet) => {
@@ -52,23 +48,23 @@ function switchThemeStyleSheets(enabledTheme: Theme) {
   });
 }
 
+export function isFluent(): boolean {
+  return current().includes('fluent');
+}
+
 class ThemeService {
   private isLoaded = false;
 
   currentTheme = ref<Theme>(getCurrentTheme());
 
-  isFluent(): boolean {
-    return current().includes('fluent');
-  }
-
-  async loadThemes() {
+  async loadThemes(): Promise<void> {
     if (!this.isLoaded) {
       await loadStylesImports();
       this.isLoaded = true;
     }
   }
 
-  async setAppTheme(theme = this.currentTheme.value) {
+  async setAppTheme(theme = this.currentTheme.value): Promise<void> {
     await this.loadThemes();
 
     switchThemeStyleSheets(theme);
@@ -79,9 +75,9 @@ class ThemeService {
     refreshTheme();
   }
 
-  switchAppTheme() {
+  switchAppTheme(): void {
     const newTheme = getNextTheme(this.currentTheme.value);
-    this.setAppTheme(newTheme);
+    void this.setAppTheme(newTheme);
     window.localStorage[storageKey] = newTheme;
   }
 }

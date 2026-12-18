@@ -26,10 +26,10 @@ export const AzureOpenAIConfig = {
 
 export const ALERT_TIMEOUT = 1000 * 60;
 
-export type ConversationMessage = {
+export interface ConversationMessage {
   role: 'system' | 'user' | 'assistant';
   content: string;
-};
+}
 
 const chatService = new OpenAI({
   baseURL: `${AzureOpenAIConfig.endpoint}/openai/deployments/${AzureOpenAIConfig.deployment}`,

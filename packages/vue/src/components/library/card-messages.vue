@@ -61,7 +61,8 @@
           <div class="message-list">
             <div
               class="message-container"
-              v-for="data in items"
+              v-for="(data, index) in items"
+              :key="index"
             >
               <avatar :data-letters="getAvatarText(data.manager)" />
               <div class="message dx-card">
@@ -127,15 +128,15 @@ watch(
   },
 );
 
-function getAvatarText(name: string) {
+function getAvatarText(name: string): string {
   return name.split(' ').map((namePart) => namePart[0]).join('');
 }
 
-function getText(data: Message) {
+function getText(data: Message): string {
   return data.text.replace('{username}', data.manager !== items.value[0].manager ? items.value[0].manager : items.value[1].manager);
 }
 
-function send(e: DxButtonTypes.ClickEvent) {
+function send(e: DxButtonTypes.ClickEvent): void {
   if (!e.validationGroup.validate().isValid) {
     return;
   }

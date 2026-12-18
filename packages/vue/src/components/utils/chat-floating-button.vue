@@ -10,7 +10,5 @@
 import { DxSpeedDialAction } from 'devextreme-vue/speed-dial-action';
 import { screenInfo } from '@/utils/media-query';
 
-defineEmits<{
-  (e: 'click'): void;
-}>();
+defineEmits<(e: 'click') => void>();
 </script>

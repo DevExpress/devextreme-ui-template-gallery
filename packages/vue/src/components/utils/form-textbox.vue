@@ -27,14 +27,14 @@ import { formEditorProps } from '@/shared/form-editor-config';
 
 const props = withDefaults(
   defineProps<{
-  modelValue?: number | string | Date,
-  isEditing: boolean,
-  label?: string,
-  icon?: string,
-  mask?: string,
-  validationGroup?: string,
-  validators?: Array<typeof DxValidationRule>,
-}>(),
+    modelValue?: number | string | Date,
+    isEditing: boolean,
+    label?: string,
+    icon?: string,
+    mask?: string,
+    validationGroup?: string,
+    validators?: typeof DxValidationRule[],
+  }>(),
   {
     validators: () => [{ type: 'required' }],
     modelValue: null,
