@@ -29,7 +29,6 @@ export class SalesRangeCardComponent {
 
   @Output() salesRangeChanged = new EventEmitter<unknown>();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onRangeChanged(event: any) {
     this.salesRangeChanged.emit(event);
     this.visualRangeChange.emit(this.visualRange);

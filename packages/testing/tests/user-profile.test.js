@@ -32,7 +32,7 @@ const NEW_PASSWORD = 'newpassword';
       test(commonTestName, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, () => {}, screenMode, timeoutSecond, false, requestLogger);
         await forceResizeRecalculation(t, screenMode);
         await setTheme(t, themeMode);
@@ -94,7 +94,7 @@ const NEW_PASSWORD = 'newpassword';
 
       test(`${commonTestName} check inputs focuses in `, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, () => {}, screenMode, timeoutSecond, false, requestLogger);
         await forceResizeRecalculation(t, screenMode);
         await setTheme(t, themeMode);

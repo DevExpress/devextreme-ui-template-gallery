@@ -6,7 +6,6 @@ const WAIT_ATTEMPTS = 10;
 
 async function awaitFontsLoaded(t, requestLogger, timeout = 1000) {
   if (requestLogger) {
-    // eslint-disable-next-line no-constant-condition
     for (let i = 1; i <= WAIT_ATTEMPTS; i += 1) {
       const fontURLs = requestLogger.requests
         .map(({ request }) => request.url)

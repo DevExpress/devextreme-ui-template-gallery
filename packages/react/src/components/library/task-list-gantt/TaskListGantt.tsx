@@ -28,7 +28,6 @@ const toolbarItemOptions = {
 
 export const TaskListGantt = React.forwardRef<GanttRef, PlanningProps>(
   ({ dataSource }, ref) => {
-    /* eslint-disable  @typescript-eslint/no-explicit-any */
     return (
       <div className='gantt'>
         <Gantt ref={ref} taskListWidth={500} scaleType='weeks' height={700}>

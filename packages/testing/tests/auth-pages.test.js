@@ -1,7 +1,6 @@
 /* eslint-disable no-unused-expressions */
 /* eslint-disable no-undef */
 import { Selector, RequestLogger } from 'testcafe';
-/* eslint-disable import/no-extraneous-dependencies */
 import { createScreenshotsComparer } from 'devextreme-screenshot-comparer';
 import {
   getPostfix,
@@ -30,7 +29,7 @@ fixture`Auth pages`;
       test(`Auth pages (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, () => {}, screenMode, timeoutSecond, false, requestLogger);
         await forceResizeRecalculation(t, screenMode);
         await setTheme(t, themeMode);

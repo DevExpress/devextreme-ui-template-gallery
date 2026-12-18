@@ -27,7 +27,7 @@ fixture`Contact List`;
       test(`Crm contact list (${project}, embed=${embedded}, ${screenMode[0]}, ${themeMode})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, () => {}, screenMode, timeoutSecond, true);
         await setTheme(t, themeMode);
         await t.click(Selector('body'), { offsetX: 0, offsetY: 0 }); // remove focus and scrollbar
@@ -88,7 +88,7 @@ fixture`Contact List`;
       test(`Add contact popup (${project}, embed=${embedded}, ${screenMode[0]})`, async (t) => {
         const { takeScreenshot, compareResults } = createScreenshotsComparer(t);
 
-        // eslint-disable-next-line max-len
+        // eslint-disable-next-line @stylistic/max-len
         await toggleCommonConfiguration(t, BASE_URL, embedded, () => {}, screenMode, timeoutSecond, true);
         await forceResizeRecalculation(t, screenMode);
 
