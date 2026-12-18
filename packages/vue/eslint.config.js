@@ -1,6 +1,4 @@
-/* eslint-env node */
-
-// ESLint v9 flat config for the Vue package.
+// ESLint flat config for the Vue package.
 // Mirrors the previous .eslintrc.js settings.
 
 module.exports = [
