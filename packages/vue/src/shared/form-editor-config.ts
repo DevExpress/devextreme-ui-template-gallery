@@ -5,4 +5,10 @@ export const formEditorProps = {
   'value-change-event': 'keyup input change',
 };
 
-export const { 'value-change-event': _, 'input-attr': __, ...formSelectBoxProps } = formEditorProps;
+const {
+  'value-change-event': valueChangeEvent,
+  'input-attr': inputAttr,
+  ...formSelectBoxProps
+} = formEditorProps;
+
+export { formSelectBoxProps };

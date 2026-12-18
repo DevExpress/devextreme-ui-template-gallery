@@ -6,9 +6,9 @@
     height="100%"
     :data-source="dataSource"
     @row-click="navigateToDetails($event)"
-    @editing-start="toogleUseNavigation"
-    @edit-canceled="toogleUseNavigation"
-    @saved="toogleUseNavigation"
+    @editing-start="toggleUseNavigation"
+    @edit-canceled="toggleUseNavigation"
+    @saved="toggleUseNavigation"
     :hover-state-enabled="true"
     :column-auto-width="true"
     :show-borders="true"
@@ -201,31 +201,31 @@ const props = withDefaults(defineProps<{
 const dxDataGridCmp = ref<InstanceType<typeof DxDataGrid> | null>(null);
 let useNavigation = true;
 
-const navigateToDetails = (e: DxDataGridTypes.RowClickEvent) => {
+const navigateToDetails = (e: DxDataGridTypes.RowClickEvent): void => {
   if (useNavigation && e.rowType !== 'detailAdaptive') {
-    router.push(`/planning-task-details?id=${e.data.id}`);
+    void router.push(`/planning-task-details?id=${e.data.id}`);
   }
 };
 
-const toogleUseNavigation = () => {
+const toggleUseNavigation = (): void => {
   useNavigation = !useNavigation;
 };
 
-const addRow = () => dxDataGridCmp.value?.instance.addRow();
-const onPrioritySelectChange = (value: string, cellData: Record<string, unknown>) => {
+const addRow = (): Promise<void> | undefined => dxDataGridCmp.value?.instance.addRow();
+const onPrioritySelectChange = (value: string, cellData: Record<string, unknown>): void => {
   cellData.setValue(value);
   cellData.component.refresh();
   cellData.component.focus();
 };
 
-const onStatusSelectChange = (value: string, cellInfo: Record<string, unknown>) => {
+const onStatusSelectChange = (value: string, cellInfo: Record<string, unknown>): void => {
   cellInfo.setValue(value);
   cellInfo.component.refresh();
 };
 
-const exportToPdf = () => {
+const exportToPdf = (): void => {
   const doc = new JsPDF();
-  exportGridToPdf({
+  void exportGridToPdf({
     jsPDFDocument: doc,
     component: dxDataGridCmp.value.instance,
   }).then(() => {
@@ -233,16 +233,16 @@ const exportToPdf = () => {
   });
 };
 
-const exportToXlsx = () => {
+const exportToXlsx = (): void => {
   const workbook = new Workbook();
   const worksheet = workbook.addWorksheet('Tasks');
 
-  exportToXLSX({
+  void exportToXLSX({
     component: dxDataGridCmp.value.instance,
     worksheet,
     autoFilterEnabled: true,
   }).then(() => {
-    workbook.xlsx.writeBuffer().then((buffer) => {
+    void workbook.xlsx.writeBuffer().then((buffer) => {
       saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Tasks.xlsx');
     });
   });
@@ -259,7 +259,7 @@ defineExpose({
     dxDataGridCmp.value.instance.searchByText(text);
   },
   refresh() {
-    dxDataGridCmp.value.instance.refresh();
+    void dxDataGridCmp.value.instance.refresh();
   },
 });
 </script>

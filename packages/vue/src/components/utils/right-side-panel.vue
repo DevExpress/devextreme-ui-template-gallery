@@ -56,7 +56,7 @@ watchEffect(() => {
   openState.value = props.isOpened;
 });
 
-function toggleOpen() {
+function toggleOpen(): void {
   openState.value = !openState.value;
   emit('openedChange', openState.value);
 }

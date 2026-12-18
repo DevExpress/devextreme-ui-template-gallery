@@ -214,7 +214,7 @@
 <script setup lang="ts">
 import { ref, toRaw, watch } from 'vue';
 import { router } from '@/router';
- 
+
 import { getContact } from 'dx-template-gallery-data';
 import { DxAccordion, DxItem as DxAccordionItem } from 'devextreme-vue/accordion';
 import { DxButton } from 'devextreme-vue/button';
@@ -249,11 +249,11 @@ const props = withDefaults(defineProps<{
 
 let contactData: Contact | null = null;
 
-const toggleEdit = () => {
+const toggleEdit = (): void => {
   isEditing.value = !isEditing.value;
 };
 
-const cancelHandler = () => {
+const cancelHandler = (): void => {
   toggleEdit();
   panelData.value = structuredClone(contactData);
 };
@@ -283,13 +283,13 @@ watch(
   screenInfo,
   (newScreenInfo) => {
     isPinEnabled.value = newScreenInfo.isLarge || newScreenInfo.isMedium;
-    if (isPinEnabled.value === false) {
+    if (!isPinEnabled.value) {
       isPinned.value = false;
     }
   },
 );
 
-const loadContact = async (contactId: number) => {
+const loadContact = async (contactId: number): Promise<void> => {
   isEditing.value = false;
   isLoading.value = true;
   const contactPanelData = await getContact(contactId);
@@ -298,14 +298,14 @@ const loadContact = async (contactId: number) => {
   isLoading.value = false;
 };
 
-function handleSaveClick() {
+function handleSaveClick(): void {
   if (validationGroupRef.value?.instance?.validate().isValid) {
     contactData = structuredClone(toRaw(panelData.value));
     isEditing.value = false;
   }
 }
 
-function onClose() {
+function onClose(): void {
   isPinned.value = false;
   emit('close');
 }
@@ -314,19 +314,19 @@ watch(
   () => props.contactId,
   (newId) => {
     if (newId !== null) {
-      loadContact(newId);
+      void loadContact(newId);
     }
   },
 );
 
-watch([isPinned, () => props.isPanelOpened], () => {
+watch([isPinned, (): boolean => props.isPanelOpened], () => {
   emit('pinChanged');
 }, {
   flush: 'post',
 });
 
-const navigateToDetails = () => {
-  router.push(`/crm-contact-details?id=${panelData.value?.id}`);
+const navigateToDetails = (): void => {
+  void router.push(`/crm-contact-details?id=${panelData.value?.id}`);
 };
 </script>
 
@@ -373,7 +373,11 @@ const navigateToDetails = () => {
 
   &.open {
     right: 0;
-    box-shadow: var(--panel-shadow, 0px 0px 6px 0px rgba(0, 0, 0, 0.04), 0px 4px 4px 0px rgba(0, 0, 0, 0.12));
+    box-shadow: var(
+      --panel-shadow,
+      0px 0px 6px 0px rgba(0, 0, 0, 0.04),
+      0px 4px 4px 0px rgba(0, 0, 0, 0.12)
+    );
   }
 
   &.pin {

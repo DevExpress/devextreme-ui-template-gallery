@@ -106,7 +106,7 @@ import {
 } from 'devextreme-vue/toolbar';
 import { DxTabPanel, DxItem } from 'devextreme-vue/tab-panel';
 import { DxValidationGroup, DxButton } from 'devextreme-vue';
- 
+
 import { getTask } from 'dx-template-gallery-data';
 import type { Task } from '@/types/task';
 import CardNotes from '@/components/library/card-notes.vue';
@@ -115,7 +115,6 @@ import CardMessages from '@/components/library/card-messages.vue';
 import TaskForm from '@/components/library/task-form.vue';
 
 const DEFAULT_TASK_ID = 1;
-let taskId;
 const taskName = ref('');
 const taskData = ref<Task>();
 const isLoading = ref(false);
@@ -124,10 +123,10 @@ const route = useRoute();
 
 const notes = computed(() => taskData.value?.notes);
 
-async function loadData() {
+async function loadData(): Promise<void> {
   isLoading.value = true;
   const queryId = Number(route.query.id);
-  taskId = queryId || DEFAULT_TASK_ID;
+  const taskId = queryId || DEFAULT_TASK_ID;
   const data = await getTask(taskId);
 
   taskData.value = data;
@@ -135,16 +134,16 @@ async function loadData() {
   isLoading.value = false;
 }
 
-const refresh = () => {
-  loadData();
+const refresh = (): void => {
+  void loadData();
 };
 
-const navigateBack = () => {
+const navigateBack = (): void => {
   router.go(-1);
 };
 
 onMounted(() => {
-  loadData();
+  void loadData();
 });
 
 const attachOptions = {

@@ -18,7 +18,7 @@
 import { DxList } from 'devextreme-vue';
 import AgendaListItem from './agenda-list-item.vue';
 
-export type AgendaItem = { startDate: Date };
+export interface AgendaItem { startDate: Date }
 
 withDefaults(defineProps<{
   items: AgendaItem[],
@@ -31,8 +31,8 @@ withDefaults(defineProps<{
 const emit = defineEmits(['clickAppointment']);
 
 function handleItemClick(
-  { itemData, element }: {itemData: Record<string, unknown>, element: HTMLElement},
-) {
+  { itemData, element }: { itemData: Record<string, unknown>, element: HTMLElement },
+): void {
   emit('clickAppointment', { itemData, element });
 }
 </script>

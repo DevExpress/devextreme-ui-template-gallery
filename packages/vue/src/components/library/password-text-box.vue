@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<{
   value?: string,
   stylingMode?: string,
   placeholder?: string,
-  validators?: Array<typeof DxValidationRule>,
+  validators?: typeof DxValidationRule[],
 }>(), {
   value: '',
   stylingMode: 'filled',
@@ -48,12 +48,12 @@ const emit = defineEmits(['update:model-value']);
 const valueState = ref(props.value);
 const isPasswordMode = ref(true);
 
-function changeValue(newValue: string) {
+function changeValue(newValue: string): void {
   valueState.value = newValue;
   emit('update:model-value', newValue);
 }
 
-function switchMode() {
+function switchMode(): void {
   isPasswordMode.value = !isPasswordMode.value;
 }
 </script>

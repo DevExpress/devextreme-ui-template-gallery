@@ -1,11 +1,11 @@
 export type TaskPanelItemsIds = 'grid' | 'kanban' | 'gantt';
-export const taskPanelItems: Array<{id: TaskPanelItemsIds, text: string }> = [
+export const taskPanelItems: { id: TaskPanelItemsIds, text: string }[] = [
   { id: 'grid', text: 'List' },
   { id: 'kanban', text: 'Kanban Board' },
   { id: 'gantt', text: 'Gantt' },
 ];
 
-export const analyticsPanelItems: Array<{ text: string, value: string, key: number }> = [
+export const analyticsPanelItems: { text: string, value: string, key: number }[] = [
   {
     text: 'Week',
     value: '2020-01-24/2020-01-31',

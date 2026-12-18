@@ -68,7 +68,7 @@ watch(
   },
 );
 
-function toggleMenu({ event }: DxButtonTypes.ClickEvent) {
+function toggleMenu({ event }: DxButtonTypes.ClickEvent): void {
   event?.stopPropagation();
 
   if (menuOpened.value) {
@@ -77,8 +77,8 @@ function toggleMenu({ event }: DxButtonTypes.ClickEvent) {
   menuOpened.value = !menuOpened.value;
 }
 
-function handleSideBarClick() {
-  if (menuOpened.value === false) {
+function handleSideBarClick(): void {
+  if (!menuOpened.value) {
     menuTemporaryOpened.value = true;
   }
   menuOpened.value = true;

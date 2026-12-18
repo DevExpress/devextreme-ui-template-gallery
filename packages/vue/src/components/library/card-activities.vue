@@ -60,7 +60,7 @@ const props = withDefaults(defineProps<{
   items: undefined,
 });
 
-const activityMenuItems: Array<{ text: string }> = [
+const activityMenuItems: { text: string }[] = [
   { text: 'View Details' },
   { text: 'Delete Record' },
 ];
