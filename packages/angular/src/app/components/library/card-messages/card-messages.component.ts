@@ -52,7 +52,6 @@ export class CardMessagesComponent {
     return data.text.replace('{username}', manager);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   send = (e: any) => {
     if (!e.validationGroup.validate().isValid) {
       return;

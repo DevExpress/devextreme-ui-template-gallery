@@ -1,7 +1,7 @@
-/* eslint-env node */
-
 // ESLint v9 flat config for the React package.
 // This mirrors the previous .eslintrc.js settings in flat-config format.
+
+const { fixupPluginRules } = require('@eslint/compat');
 
 module.exports = [
   {
@@ -43,10 +43,10 @@ module.exports = [
     },
 
     plugins: {
-      react: require('eslint-plugin-react'),
+      react: fixupPluginRules(require('eslint-plugin-react')),
       '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
-      'react-perf': require('eslint-plugin-react-perf'),
-      import: require('eslint-plugin-import'),
+      'react-perf': fixupPluginRules(require('eslint-plugin-react-perf')),
+      import: fixupPluginRules(require('eslint-plugin-import')),
     },
 
     rules: {
