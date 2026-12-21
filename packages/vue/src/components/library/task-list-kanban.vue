@@ -12,7 +12,8 @@
     >
       <div
         class="list"
-        v-for="board in kanbanDataSource"
+        v-for="(board, boardIndex) in kanbanDataSource"
+        :key="boardIndex"
       >
         <div class="list-title theme-text-color">
           <span>{{ board.name }}</span>
@@ -31,7 +32,10 @@
             @reorder="onTaskDrop"
             @add="onTaskDrop"
           >
-            <div v-for="task in board.cards">
+            <div
+              v-for="(task, taskIndex) in board.cards"
+              :key="taskIndex"
+            >
               <task-kanban-card
                 class="dx-card"
                 :task="task"
@@ -79,7 +83,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits(['add-task']);
 
 const statuses = taskStatusList;
-const boardMenuItems: Array<{ text: string }> = [
+const boardMenuItems: { text: string }[] = [
   { text: 'Add card' },
   { text: 'Copy list' },
   { text: 'Move list' },
@@ -99,18 +103,18 @@ const kanbanDataSource = computed(
   () => (props.tasks ? fillOutBoard(props.tasks) : []),
 );
 
-function onListReorder(e: DxSortableTypes.ReorderEvent) {
+function onListReorder(e: DxSortableTypes.ReorderEvent): void {
   const { fromIndex, toIndex } = e;
   const list = kanbanDataSource.value.splice(fromIndex, 1)[0];
   kanbanDataSource.value.splice(toIndex, 0, list);
 }
 
-function onTaskDragStart(e: DxSortableTypes.DragStartEvent) {
+function onTaskDragStart(e: DxSortableTypes.DragStartEvent): void {
   const { fromData, fromIndex } = e;
   e.itemData = fromData.cards[fromIndex];
 }
 
-function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent) {
+function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent): void {
   const {
     fromData, toData, fromIndex, toIndex, itemData,
   } = e;
@@ -121,7 +125,7 @@ function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent) 
   toData.cards.splice(toIndex, 0, itemData);
 }
 
-const addTask = () => {
+const addTask = (): void => {
   emit('add-task');
 };
 </script>

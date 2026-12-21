@@ -176,7 +176,7 @@ const props = withDefaults(defineProps<{
 const isEditing = ref(props.isCreateMode);
 const data = reactive({ ...props.data });
 
-let newData: Task;
+let newData = { ...data };
 
 watch(
   () => props.data,
@@ -192,22 +192,22 @@ watch(
   },
 );
 
-function handleEditClick() {
+function handleEditClick(): void {
   isEditing.value = true;
 }
 
-function handleSaveClick({ validationGroup }: DxButtonTypes.ClickEvent) {
+function handleSaveClick({ validationGroup }: DxButtonTypes.ClickEvent): void {
   if (validationGroup.validate().isValid) {
     isEditing.value = false;
   }
 }
 
-function handleCancelClick() {
+function handleCancelClick(): void {
   Object.assign(data, props.data);
   isEditing.value = false;
 }
 
-defineExpose<{getNewTaskData:() => Task}>({
+defineExpose<{ getNewTaskData: () => Task }>({
   getNewTaskData: () => newData,
 });
 </script>
@@ -232,7 +232,13 @@ defineExpose<{getNewTaskData:() => Task}>({
     }
   }
 
-  :deep(.dx-form:not(.view-mode) .task-details-select-box .dx-dropdowneditor-field-before-template-wrapper .status.status-indicator) {
+  :deep(
+
+    .dx-form:not(.view-mode) .task-details-select-box
+
+    .dx-dropdowneditor-field-before-template-wrapper .status.status-indicator
+
+  ) {
     padding-left: var(--list-padding-left);
     padding-top: 15px;
   }

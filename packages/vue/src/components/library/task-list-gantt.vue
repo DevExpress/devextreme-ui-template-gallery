@@ -32,31 +32,39 @@
     />
 
     <dx-gantt-toolbar>
-      <dx-item name="undo"
+      <dx-item
+        name="undo"
         :options="toolbarItemOptions.undo"
       />
-      <dx-item name="redo"
+      <dx-item
+        name="redo"
         :options="toolbarItemOptions.redo"
       />
       <dx-item name="separator" />
-      <dx-item name="collapseAll"
+      <dx-item
+        name="collapseAll"
         :options="toolbarItemOptions.collapseAll"
       />
-      <dx-item name="expandAll"
+      <dx-item
+        name="expandAll"
         :options="toolbarItemOptions.expandAll"
       />
       <dx-item name="separator" />
-      <dx-item name="addTask"
+      <dx-item
+        name="addTask"
         :options="toolbarItemOptions.addTask"
       />
-      <dx-item name="deleteTask"
+      <dx-item
+        name="deleteTask"
         :options="toolbarItemOptions.deleteTask"
       />
       <dx-item name="separator" />
-      <dx-item name="zoomIn"
+      <dx-item
+        name="zoomIn"
         :options="toolbarItemOptions.zoomIn"
       />
-      <dx-item name="zoomOut"
+      <dx-item
+        name="zoomOut"
         :options="toolbarItemOptions.zoomOut"
       />
     </dx-gantt-toolbar>
@@ -91,9 +99,9 @@ const props = withDefaults(defineProps<{
 
 const dxGanttCmp = ref<InstanceType<typeof DxGantt> | null>(null);
 
-const onExporting = () => {
+const onExporting = (): void => {
   const doc = new JsPDF();
-  exportGantt({
+  void exportGantt({
     jsPDFDocument: doc,
     component: dxGanttCmp.value.instance,
   }).then(() => {
@@ -101,11 +109,11 @@ const onExporting = () => {
   });
 };
 
-const navigateToDetails = () => {
-  router.push('/planning-task-details');
+const navigateToDetails = (): void => {
+  void router.push('/planning-task-details');
 };
 
-const onTaskClick = (e: DxGanttTypes.TaskClickEvent) => {
+const onTaskClick = (e: DxGanttTypes.TaskClickEvent): void => {
   if (!e.event?.target?.closest('.dx-treelist-expanded, .dx-treelist-collapsed')) {
     navigateToDetails();
   }

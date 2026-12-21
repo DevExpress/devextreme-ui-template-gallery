@@ -1,4 +1,3 @@
-/* eslint-disable import/no-default-export */
 import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig } from 'vite';
@@ -10,18 +9,18 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
-    }
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
   },
   optimizeDeps: {
-    include: ['dx-template-gallery-data']
+    include: ['dx-template-gallery-data'],
   },
   css: {
     preprocessorOptions: {
       scss: {
-        quietDeps: true
-      }
-    }
+        quietDeps: true,
+      },
+    },
   },
   build: {
     outDir: 'build',
@@ -47,8 +46,9 @@ export default defineConfig({
           if (id.includes('theme-dx-light') || id.includes('variables-light')) {
             return 'theme-light';
           }
-        }
-      }
-    }
-  }
+          return undefined;
+        },
+      },
+    },
+  },
 });

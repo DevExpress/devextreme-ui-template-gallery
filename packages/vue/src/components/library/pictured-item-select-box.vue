@@ -51,13 +51,13 @@ withDefaults(defineProps<{
 
 const emit = defineEmits(['update:modelValue']);
 
-function displayExpr(data?: Record<string, unknown> | string) {
+function displayExpr(data?: { name?: string } | string): string {
   if (!data) return '';
 
-  return typeof data === 'string' ? data : `${data.name ?? ''}`;
+  return typeof data === 'string' ? data : data.name ?? '';
 }
 
-function emitChangedValue(changedData: SimpleObject) {
+function emitChangedValue(changedData: SimpleObject): void {
   emit('update:modelValue', changedData.value);
 }
 </script>

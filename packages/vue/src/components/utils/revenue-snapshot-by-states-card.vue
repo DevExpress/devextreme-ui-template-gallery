@@ -52,7 +52,7 @@ const props = defineProps<{
   data: Sales
 }>();
 
-const customizeSaleText = (arg: { percentText: string }) => arg.percentText;
+const customizeSaleText = (arg: { percentText: string }): string => arg.percentText;
 </script>
 
 <style scoped>

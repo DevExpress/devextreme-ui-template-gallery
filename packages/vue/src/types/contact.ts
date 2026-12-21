@@ -11,7 +11,7 @@ export const contactStatusList = [
 export type ContactStatus = (typeof contactStatusList)[number];
 
 interface State {
-    stateShort: string;
+  stateShort: string;
 }
 
 export interface ContactBase {

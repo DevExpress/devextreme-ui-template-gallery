@@ -14,19 +14,29 @@
     @hidden="$emit('update:visible', false)"
     @showing="$emit('update:visible', true)"
   >
-    <dx-animation :show="popupShowAnimation"
-:hide="popupHideAnimation" />
-    <dx-popup-item toolbar="top"
-location="before">
+    <dx-animation
+      :show="popupShowAnimation"
+      :hide="popupHideAnimation"
+    />
+    <dx-popup-item
+      toolbar="top"
+      location="before"
+    >
       <div class="chat-popup__title-section">
-        <span class="chat-card-icon dx-icon dx-icon-sparkle"
-aria-hidden />
-        <div class="chat-popup__title">AI Data Insights</div>
+        <span
+          class="chat-card-icon dx-icon dx-icon-sparkle"
+          aria-hidden
+        />
+        <div class="chat-popup__title">
+          AI Data Insights
+        </div>
       </div>
     </dx-popup-item>
 
-    <dx-popup-item toolbar="top"
-location="after">
+    <dx-popup-item
+      toolbar="top"
+      location="after"
+    >
       <dx-button
         icon="clearformat"
         styling-mode="text"
@@ -35,8 +45,10 @@ location="after">
       />
     </dx-popup-item>
 
-    <dx-popup-item toolbar="top"
-location="after">
+    <dx-popup-item
+      toolbar="top"
+      location="after"
+    >
       <dx-button
         icon="pin"
         styling-mode="text"
@@ -87,10 +99,10 @@ import { screenInfo } from '@/utils/media-query';
 
 defineProps<{
   visible: boolean;
-  messages: Array<unknown>;
+  messages: unknown[];
   currentUser: { id: string; name: string };
-  typingUsers?: Array<unknown>;
-  alerts?: Array<unknown>;
+  typingUsers?: unknown[];
+  alerts?: unknown[];
   isProcessing?: boolean;
 }>();
 
@@ -98,8 +110,7 @@ defineEmits<{
   (e: 'update:visible', visible: boolean): void;
   (e: 'message-entered', event: unknown): void;
   (e: 'prompt-click', messageText: string): void;
-  (e: 'reset-click'): void;
-  (e: 'pin-click'): void;
+  (e: 'reset-click' | 'pin-click'): void;
 }>();
 
 const documentBody = document.body;

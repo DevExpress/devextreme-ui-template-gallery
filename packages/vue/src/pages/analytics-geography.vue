@@ -30,7 +30,6 @@ import { ref } from 'vue';
 import { DxScrollView } from 'devextreme-vue/scroll-view';
 import { DxLoadPanel } from 'devextreme-vue/load-panel';
 
- 
 import { getSalesByStateAndCity, calcSalesByState } from 'dx-template-gallery-data';
 
 import { SalesByState, SalesByStateAndCity } from '@/types/analytics';
@@ -45,9 +44,9 @@ const salesByStateMarkers = ref<Record<string, unknown> | null>(null);
 
 const loading = ref<boolean>(true);
 
-const createMapCoords = (coords: string) => coords.split(', ').map((coord) => parseFloat(coord));
+const createMapCoords = (coords: string): number[] => coords.split(', ').map((coord) => parseFloat(coord));
 
-const getSalesByStateMarkers = () => ({
+const getSalesByStateMarkers = (): Record<string, unknown> => ({
   type: 'StateCollection',
   features: salesByState.value?.map((item: Record<string, unknown>) => ({
     type: 'State',
@@ -63,7 +62,7 @@ const getSalesByStateMarkers = () => ({
   })),
 });
 
-const loadData = async (startDate: string, endDate: string) => {
+const loadData = async (startDate: string, endDate: string): Promise<void> => {
   loading.value = true;
   salesByStateAndCity.value = await getSalesByStateAndCity(startDate, endDate);
   salesByState.value = await calcSalesByState(salesByStateAndCity.value);
@@ -71,7 +70,7 @@ const loadData = async (startDate: string, endDate: string) => {
   loading.value = false;
 };
 
-const tabChange = ([startDate, endDate]: string[]) => loadData(startDate, endDate);
+const tabChange = ([startDate, endDate]: string[]): Promise<void> => loadData(startDate, endDate);
 </script>
 
 <style scoped lang="scss">

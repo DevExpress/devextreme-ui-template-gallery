@@ -1,5 +1,5 @@
 export interface Activity {
-    name: string,
-    date: string | Date,
-    manager: string,
+  name: string,
+  date: string | Date,
+  manager: string,
 }

@@ -42,7 +42,7 @@ import UserMenuSection from './user-menu-section.vue';
 
 withDefaults(defineProps<{
   menuMode: string,
-  menuItems: Array<unknown>,
+  menuItems: unknown[],
   user: UserInfo | undefined,
 }>(), {
   menuMode: '',
@@ -51,7 +51,9 @@ withDefaults(defineProps<{
 
 const userMenuSectionRef = ref<InstanceType<typeof UserMenuSection>>();
 
-function handleDropDownButtonContentReady({ component }: {component: typeof DxDropDownBox}) {
+function handleDropDownButtonContentReady(
+  { component }: { component: typeof DxDropDownBox },
+): void {
   component.registerKeyHandler('downArrow', () => {
     userMenuSectionRef.value?.focusList();
   });
