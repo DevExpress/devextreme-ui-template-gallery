@@ -44,7 +44,6 @@ export default defineConfig({
   outputDir: './test-results',
   fullyParallel: true,
   forbidOnly: isCI,
-  // No retries: a test has to pass on the first attempt.
   retries: 0,
   workers: isCI ? 2 : undefined,
   reporter: isCI
@@ -58,8 +57,7 @@ export default defineConfig({
   expect: {
     timeout: 10000,
     // The etalons are rendered in the CI container, and one etalon serves all three apps, so a
-    // screenshot has to match it exactly. The threshold is how far the color of a pixel can be
-    // off before the pixel counts as different.
+    // screenshot has to match it exactly.
     toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.2 },
   },
   use: {
@@ -71,7 +69,6 @@ export default defineConfig({
     channel: isCI ? undefined : 'chrome',
     headless: true,
     launchOptions: {
-      // Keep Chrome quiet and stable in a container.
       args: [
         '--disable-dev-shm-usage',
         '--no-sandbox',

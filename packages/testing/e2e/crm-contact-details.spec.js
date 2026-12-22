@@ -28,8 +28,7 @@ test.describe('Contact Details', () => {
   forEachVariant(({
     embedded, screenMode, themeMode, postfix, title,
   }) => {
-    // The screenshot tests of this page are disabled. The Vue app also has no selector for the
-    // toolbar item on the mobile device (bug), which setEmbedded clicks at 400px.
+    // The screenshot tests of this page were disabled in TestCafe already.
     test.skip(`Crm contact details (${title})`, async ({ page }, testInfo) => {
       const takeScreenshot = createScreenshotChecker(page, testInfo);
 

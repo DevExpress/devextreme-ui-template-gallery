@@ -88,8 +88,6 @@ jobs:
         project: ${{ matrix.project }}
         theme: ${{ matrix.theme.name }}
 
-    # A missing etalon is written to e2e/etalons; a mismatch leaves the actual, expected and
-    # diff images in test-results.
     - name: Collect new etalons
       if: ${{ always() }}
       run: |

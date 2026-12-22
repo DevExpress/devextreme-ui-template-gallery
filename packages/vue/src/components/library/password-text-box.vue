@@ -54,11 +54,9 @@ function changeValue(newValue: string): void {
   emit('update:model-value', newValue);
 }
 
-// The wrapper raises update:model-value only when the value differs from the bound one, so a
-// validation group reset to the empty bound value does not raise it. The show-password button
-// follows the editor's own value instead, which valueChanged reports in every case. The event
-// is declared and passed on, because a listener of the form falling through to the text box
-// would be merged with this one into an array, which the widget does not call.
+// The wrapper does not raise update:model-value when the form is reset to the empty value it
+// is bound to, so the show-password button follows valueChanged. The event is passed on: a
+// listener falling through from the form would be merged with this one, and not be called.
 function onValueChanged(e: ValueChangedEvent): void {
   valueState.value = e.value;
   emit('value-changed', e);

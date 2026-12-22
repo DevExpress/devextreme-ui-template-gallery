@@ -115,7 +115,6 @@ test.describe('User Profile', () => {
         // items, so the field is brought to the middle of the screen before it is opened.
         await dropDowns.nth(i).evaluate((element) => element.scrollIntoView({ block: 'center' }));
         await dropDowns.nth(i).click();
-        // The first item that is not selected, in the popup of this select box only.
         await expect(openPopups).toHaveCount(1);
         await openPopups.locator('.dx-list-item:not(.dx-list-item-selected)').first().click();
       }

@@ -15,15 +15,12 @@ const compareScreenshots = !!process.env.CI || process.env.COMPARE_SCREENSHOTS =
 
 const toViewport = ([width, height]) => ({ width, height });
 
-// The helpers act on the first element a selector matches.
 const resolve = (page, target) => (typeof target === 'string' ? page.locator(target) : target).first();
 
 export const click = (page, target, options) => resolve(page, target).click(options);
 
 export const dblclick = (page, target, options) => resolve(page, target).dblclick(options);
 
-// Clicks the input, puts the caret at the end of its text, or selects the text to replace it, and
-// types key by key.
 export async function typeText(page, target, text, { replace = false } = {}) {
   const input = resolve(page, target);
 
@@ -84,8 +81,7 @@ const getPostfix = (embedded, screenMode, themeMode) => {
   return `-embed=${embedded}-${theme}-${screenMode[0]}`;
 };
 
-// Every page is tested embedded and standalone, in both widths and both theme modes; the embedded
-// page in the light mode only.
+// The embedded page is tested in the light mode only.
 export const forEachVariant = (callback) => {
   [false, true].forEach((embedded) => {
     screenModes.forEach((screenMode) => {
@@ -106,7 +102,6 @@ export const forEachVariant = (callback) => {
   });
 };
 
-// In the narrow screen, the toolbar of a page hides its items in a menu.
 export async function openToolbarMenuOnMobile(page, screenMode, selector = '.view-wrapper .dx-icon-overflow') {
   if (screenMode[0] === 400) {
     await click(page, selector);
@@ -125,8 +120,7 @@ export async function setTheme(page, theme) {
   }
 }
 
-// Clicks the top left corner of the page to remove focus and the scrollbar, then lets the page
-// settle.
+// Clicks the top left corner of the page to remove focus and hide the scrollbar.
 export async function removeFocus(page, timeout = 2000) {
   await page.locator('body').click({ position: { x: 0, y: 0 } });
   if (timeout) {
@@ -167,9 +161,8 @@ export const compileDateValue = () => DateTime.fromJSDate(FIXED_NOW, { zone: 'ut
   .set({ weekday: 1 })
   .toFormat('yyyy/MM/dd');
 
-// A mismatch does not stop the test, which takes every screenshot and fails at its end with each
-// mismatch listed. The 'body' selector shoots the viewport, not the whole page. Without the
-// comparison, the screenshot is saved to the test's output folder and attached to the report.
+// A mismatch does not stop the test: it takes every screenshot and fails at its end with each
+// mismatch listed. The 'body' selector shoots the viewport, not the whole page.
 export const createScreenshotChecker = (page, testInfo) => async (name, selector = 'body') => {
   const fileName = `${name}.png`;
   const target = selector === 'body' ? page : resolve(page, selector);

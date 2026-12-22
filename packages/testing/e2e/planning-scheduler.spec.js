@@ -38,7 +38,6 @@ test.describe('Planning Scheduler', () => {
       await takeScreenshot(`planning-scheduler${postfix}`, 'body');
 
       if (screenMode[0] === 1280) {
-        // Material and Fluent show the views in a drop-down; only the generic theme shows tabs.
         await click(page, '.dx-scheduler-view-switcher-dropdown-button');
         await click(page, '.dx-list-item[title="Month"]');
         await click(page, `.dx-calendar-cell[data-value="${compileDateValue()}"]`);
