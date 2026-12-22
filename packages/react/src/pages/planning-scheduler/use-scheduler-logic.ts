@@ -9,7 +9,7 @@ import { useScreenSize } from '../../utils/media-query';
 import { findAllAppointmentsForDay } from './utils';
 
 export const useSchedulerLogic = () => {
-  const { isXSmall, isLarge } = useScreenSize();
+  const { isXSmall } = useScreenSize();
   const tooltipRef = useRef<TooltipRef>(null);
   const schedulerRef = useRef<SchedulerRef>(null);
 
@@ -41,20 +41,33 @@ export const useSchedulerLogic = () => {
 
   const toggleRightPanelOpen = useCallback(() => {
     setRightPanelOpen(!rightPanelOpen);
-    if (isLarge) {
-      schedulerRef.current?.instance().repaint();
+  }, [rightPanelOpen]);
+
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
-  }, [rightPanelOpen, isLarge]);
+    // The scheduler gets narrower or wider with the panel, and its toolbar lays out its items
+    // only when it is rendered, so it is rendered again once the panel is shown or hidden.
+    schedulerRef.current?.instance().repaint();
+  }, [rightPanelOpen]);
+
+  const updateAgenda = useCallback((appointmentData) => {
+    setAgendaItems(findAllAppointmentsForDay(appointmentData, tasks));
+  }, [tasks]);
 
   const onCurrentViewChange = useCallback((view) => {
     if (view === 'month' && !isXSmall) {
       setRightPanelOpen(true);
+      updateAgenda({ startDate: date });
     }
     if (currentView === 'month' && view !== 'month') {
       setRightPanelOpen(false);
     }
     setCurrentView(view);
-  }, [isXSmall, currentView]);
+  }, [isXSmall, currentView, date, updateAgenda]);
 
   const showAppointmentCreationForm = useCallback(() => {
     schedulerRef.current?.instance().showAppointmentPopup();
@@ -69,10 +82,6 @@ export const useSchedulerLogic = () => {
     schedulerRef.current?.instance().showAppointmentPopup(selectedAppointment?.data, false);
     tooltipRef.current?.instance().hide();
   }, [selectedAppointment]);
-
-  const updateAgenda = useCallback((appointmentData) => {
-    setAgendaItems(findAllAppointmentsForDay(appointmentData, tasks));
-  }, [tasks]);
 
   const onAppointmentClick = useCallback((e) => {
     if (currentView === 'month' && !rightPanelOpen) {

@@ -3,6 +3,7 @@
     class="scrollable-board"
     show-scrollbar="always"
     direction="both"
+    @initialized="onBoardInitialized"
   >
     <dx-sortable
       class="sortable-lists"
@@ -59,10 +60,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, shallowRef, watch } from 'vue';
 import 'jspdf-autotable';
 import { Task, TaskStatus, taskStatusList } from '@/types/task';
-import { DxScrollView } from 'devextreme-vue/scroll-view';
+import { DxScrollView, DxScrollViewTypes } from 'devextreme-vue/scroll-view';
 import { DxSortable, DxSortableTypes } from 'devextreme-vue/sortable';
 import { DxButton } from 'devextreme-vue/button';
 
@@ -102,6 +103,14 @@ const fillOutBoard = (cards: Task[]): Board[] => {
 const kanbanDataSource = computed(
   () => (props.tasks ? fillOutBoard(props.tasks) : []),
 );
+
+// The tasks can come after the board is created, and the scroll view measures its content only
+// when it is created, so it is measured again once the tasks are rendered.
+const boardScrollView = shallowRef<DxScrollViewTypes.InitializedEvent['component']>();
+function onBoardInitialized({ component }: DxScrollViewTypes.InitializedEvent): void {
+  boardScrollView.value = component;
+}
+watch(kanbanDataSource, () => boardScrollView.value?.update(), { flush: 'post' });
 
 function onListReorder(e: DxSortableTypes.ReorderEvent): void {
   const { fromIndex, toIndex } = e;
