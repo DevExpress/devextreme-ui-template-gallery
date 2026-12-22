@@ -44,8 +44,8 @@ export default defineConfig({
   outputDir: './test-results',
   fullyParallel: true,
   forbidOnly: isCI,
-  // A test that fails once and passes on the retry is reported as flaky.
-  retries: isCI ? 1 : 0,
+  // No retries: a test has to pass on the first attempt.
+  retries: 0,
   workers: isCI ? 2 : undefined,
   reporter: isCI
     ? [['list'], ['html', { open: 'never', outputFolder: './playwright-report' }]]
