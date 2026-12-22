@@ -12,13 +12,9 @@ import {
 } from './helpers.js';
 import { timeoutSecond } from '../config.js';
 
-const { project } = process.env;
 const BASE_URL = '/#/analytics-geography';
 
 test.describe('Analytics Geography', () => {
-  // Disabled in the TestCafe run as well.
-  test.skip(project === 'react', 'Menu contents disappear after item click (screen width 400)');
-
   forEachVariant(({
     embedded, screenMode, themeMode, postfix, title,
   }) => {

@@ -1,8 +1,8 @@
-/* eslint-disable no-await-in-loop */
 import { test, expect } from '@playwright/test';
 import {
   click,
   forEachVariant,
+  openToolbarMenuOnMobile,
   toggleCommonConfiguration,
   setTheme,
   createScreenshotChecker,
@@ -12,19 +12,17 @@ import { timeoutSecond } from '../config.js';
 const { project } = process.env;
 const BASE_URL = '/#/planning-task-details';
 
-// The page was disabled in the TestCafe run for every project, for these reasons.
+// The page is disabled for every project: it differs between the apps, so the etalons that all
+// of them share cannot be recorded yet.
 const DISABLED_REASONS = {
-  angular: 'No selector for Toolbar item on mobile device (bug)',
-  react: 'Title width is different (screen width 400). Menu stays opened',
-  vue: 'Title width is different (screen width 400)',
+  angular: 'The page differs in React and Vue, so the shared etalons are not recorded',
+  react: 'The title is laid out differently, the dark theme form and the Messages tab differ',
+  vue: 'The title is cut at a different width at 400, the Messages tab is shorter',
 };
 
 const setEmbedded = async (page, embed, screenMode) => {
   if (embed) {
-    if (screenMode[0] === 400) {
-      await click(page, '.view-wrapper .dx-icon-overflow');
-    }
-
+    await openToolbarMenuOnMobile(page, screenMode);
     await click(page, '.dx-button[aria-label=Refresh]');
   }
 };
@@ -96,9 +94,12 @@ test.describe('Planning Details', () => {
 
       for (let index = 0; index < tabsCount; index += 1) {
         const tab = tabs.nth(index);
+        // eslint-disable-next-line no-await-in-loop
         const tabName = (await tab.innerText()).toLowerCase();
 
+        // eslint-disable-next-line no-await-in-loop
         await click(page, tab);
+        // eslint-disable-next-line no-await-in-loop
         await takeScreenshot(`planning-task-form-tab-${tabName}${postfix}`, tabPanels.nth(index));
       }
     });

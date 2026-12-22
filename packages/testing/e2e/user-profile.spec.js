@@ -86,7 +86,6 @@ test.describe('User Profile', () => {
 
       await openPage(page);
 
-      // The TestCafe test started these checks with Promise.all, but its actions ran one by one.
       const inputs = page.locator('.form-container input.dx-texteditor-input:not(.dx-dropdowneditor-input-wrapper *)');
       const inputCount = await inputs.count();
 
@@ -107,8 +106,6 @@ test.describe('User Profile', () => {
       // The popups of the select boxes opened before stay in the page, hidden.
       const openPopups = page.locator('.dx-selectbox-popup-wrapper .dx-overlay-content')
         .filter({ visible: true });
-      const listItems = page.locator('.dx-popup-wrapper .dx-item.dx-list-item:not(.dx-list-item-selected)')
-        .filter({ visible: true });
 
       for (let i = 0; i < dropDownCount; i += 1) {
         // A select box opened while the popup of the previous one is still closing gets its own
@@ -118,12 +115,13 @@ test.describe('User Profile', () => {
         // items, so the field is brought to the middle of the screen before it is opened.
         await dropDowns.nth(i).evaluate((element) => element.scrollIntoView({ block: 'center' }));
         await dropDowns.nth(i).click();
-        await page.waitForTimeout(100);
-        await click(page, listItems);
+        // The first item that is not selected, in the popup of this select box only.
+        await expect(openPopups).toHaveCount(1);
+        await openPopups.locator('.dx-list-item:not(.dx-list-item-selected)').first().click();
       }
       await removeFocus(page);
 
-      const localPostfix = 'block-after-actions-wtih-form';
+      const localPostfix = 'block-after-actions-with-form';
       await takeScreenshot(`basic-${localPostfix}${postfix}`, '.basic-info-card .form-container');
       await takeScreenshot(`contacts-${localPostfix}${postfix}`, '.contacts-card .form-container');
       await takeScreenshot(`address-${localPostfix}${postfix}`, '.address-card .form-container');

@@ -35,11 +35,12 @@ jobs:
       working-directory: packages/metadata
 
   playwright:
-    name: playwright - ${{ matrix.project }} - fluent
+    name: playwright - ${{ matrix.project }} - ${{ matrix.theme.name }}
     strategy:
       fail-fast: false
       matrix:
         project: [ 'angular', 'react', 'vue' ]
+        theme: [ { fullName: 'fluent.blue.light', name: 'fluent.light' } ]
     runs-on: ubuntu-latest
     # The image pins the browser and the system libraries the etalons are rendered with.
     # Its version must match @playwright/test in packages/testing.
@@ -70,7 +71,7 @@ jobs:
         install-dist: true
 
     - name: Set theme
-      run: pnpm run set-theme fluent.blue.light
+      run: pnpm run set-theme ${{ matrix.theme.fullName }}
 
     - name: Build
       run: pnpm run build
@@ -85,7 +86,7 @@ jobs:
       working-directory: packages/testing
       env:
         project: ${{ matrix.project }}
-        theme: fluent.light
+        theme: ${{ matrix.theme.name }}
 
     # A missing etalon is written to e2e/etalons; a mismatch leaves the actual, expected and
     # diff images in test-results.
@@ -99,10 +100,10 @@ jobs:
       working-directory: packages/testing
 
     - name: Upload new etalons and results
-      if: ${{ always() }}
+      if: ${{ failure() || hashFiles('packages/testing/new-etalons/*') != '' }}
       uses: actions/upload-artifact@v7
       with:
-        name: playwright-${{ matrix.project }}
+        name: playwright-${{ matrix.project }}-${{ matrix.theme.name }}
         path: |
           packages/testing/new-etalons
           packages/testing/test-results
@@ -115,7 +116,7 @@ jobs:
       if: ${{ always() }}
       run: |
         if [ -n "$(ls -A new-etalons)" ]; then
-          echo "::error::New etalons were recorded. Commit them from the playwright-${{ matrix.project }} artifact."
+          echo "::error::New etalons were recorded. Commit them from the playwright-${{ matrix.project }}-${{ matrix.theme.name }} artifact."
           exit 1
         fi
       working-directory: packages/testing

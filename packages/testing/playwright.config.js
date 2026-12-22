@@ -38,22 +38,23 @@ const isCI = !!process.env.CI;
 
 export default defineConfig({
   testDir: './e2e',
-  // One etalon serves all three frameworks, as with TestCafe: the name carries the page, the
-  // embedded mode, the theme and the width, not the project.
+  // One etalon serves all three frameworks: the name carries the page, the embedded mode, the theme
+  // and the width, not the project.
   snapshotPathTemplate: '{testDir}/etalons/{arg}{ext}',
   outputDir: './test-results',
   fullyParallel: true,
   forbidOnly: isCI,
-  // Replaces the TestCafe quarantine mode.
+  // A test that fails once and passes on the retry is reported as flaky.
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : undefined,
   reporter: isCI
     ? [['list'], ['html', { open: 'never', outputFolder: './playwright-report' }]]
     : [['list']],
   timeout: 120000,
-  // A missing etalon is written and its test passes. The CI job uploads the new etalons and
-  // fails in a separate step, so they have to be committed.
-  updateSnapshots: 'missing',
+  // On CI, a missing etalon is written and its test passes. The CI job uploads the new etalons and
+  // fails in a separate step, so they have to be committed. Locally, a missing etalon fails the
+  // comparison: a macOS or Windows render must not become an etalon.
+  updateSnapshots: isCI ? 'missing' : 'none',
   expect: {
     timeout: 10000,
     // The etalons are rendered in the CI container. The three apps lay some elements out with
@@ -70,7 +71,7 @@ export default defineConfig({
     channel: isCI ? undefined : 'chrome',
     headless: true,
     launchOptions: {
-      // The flags the TestCafe runner passed to Chrome.
+      // Keep Chrome quiet and stable in a container.
       args: [
         '--disable-dev-shm-usage',
         '--no-sandbox',

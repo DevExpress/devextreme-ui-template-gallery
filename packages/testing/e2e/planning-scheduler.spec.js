@@ -37,7 +37,6 @@ test.describe('Planning Scheduler', () => {
 
       await takeScreenshot(`planning-scheduler${postfix}`, 'body');
 
-      // The TestCafe test compared the screen mode, an array, with 1280 and never got here.
       if (screenMode[0] === 1280) {
         // Material and Fluent show the views in a drop-down; only the generic theme shows tabs.
         await click(page, '.dx-scheduler-view-switcher-dropdown-button');

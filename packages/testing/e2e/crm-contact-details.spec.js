@@ -1,4 +1,3 @@
-/* eslint-disable no-await-in-loop */
 import { test, expect } from '@playwright/test';
 import {
   click,
@@ -10,7 +9,6 @@ import {
 } from './helpers.js';
 import { timeoutSecond } from '../config.js';
 
-const { project } = process.env;
 const BASE_URL = '/#/crm-contact-details';
 const TAB_NAMES = ['Tasks', 'Activities', 'Opportunities', 'Notes', 'Messages'];
 
@@ -26,26 +24,12 @@ const setEmbedded = async (page, embed, screenMode) => {
   }
 };
 
-// TestCafe moved the mouse in steps between the two points, which the row dragging needs to start.
-async function dragToElement(page, source, target) {
-  const from = await source.boundingBox();
-  const to = await target.boundingBox();
-
-  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 10 });
-  await page.mouse.up();
-}
-
 test.describe('Contact Details', () => {
-  // Disabled in the TestCafe run as well.
-  test.skip(project === 'vue', 'No selector for Toolbar item on mobile device (bug)');
-
   forEachVariant(({
     embedded, screenMode, themeMode, postfix, title,
   }) => {
-    // The screenshot tests of this page were disabled in the TestCafe run (xtest), and stay
-    // skipped here.
+    // The screenshot tests of this page are disabled. The Vue app also has no selector for the
+    // toolbar item on the mobile device (bug), which setEmbedded clicks at 400px.
     test.skip(`Crm contact details (${title})`, async ({ page }, testInfo) => {
       const takeScreenshot = createScreenshotChecker(page, testInfo);
 
@@ -108,8 +92,11 @@ test.describe('Contact Details', () => {
       const tabs = page.locator('.content .dx-tabpanel-tabs .dx-tab-text');
 
       for (let i = 0; i < TAB_NAMES.length; i += 1) {
+        // eslint-disable-next-line no-await-in-loop
         await click(page, tabs.filter({ hasText: new RegExp(TAB_NAMES[i], 'i') }));
+        // eslint-disable-next-line no-await-in-loop
         await page.waitForTimeout(1000);
+        // eslint-disable-next-line no-await-in-loop
         await takeScreenshot(
           `crm-form-tab-${TAB_NAMES[i].toLowerCase()}${postfix}`,
           '.content .dx-tabpanel[role=tabpanel]',
@@ -137,7 +124,7 @@ test.describe('Contact Details', () => {
       const dragIcons = page.locator('span.dx-datagrid-drag-icon');
       const itemCount = await dragIcons.count();
 
-      await dragToElement(page, dragIcons.nth(3), dragIcons.nth(1));
+      await dragIcons.nth(3).dragTo(dragIcons.nth(1));
       await expect(dragIcons).toHaveCount(itemCount);
     });
   });

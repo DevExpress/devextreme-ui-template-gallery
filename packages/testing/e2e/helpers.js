@@ -4,26 +4,26 @@ import { fakeScreenSize, screenModes, themeModes } from '../config.js';
 
 const FONTS_WAIT_TIMEOUT = 10000;
 
-// The pages show data relative to the current date: the scheduler, the task list, the analytics
-// periods. The browser clock starts at this moment in every test, so the screenshots do not change
-// from day to day; the TestCafe tests hid the dates under masks instead. Time still flows from it.
-export const FIXED_NOW = new Date('2026-11-16T10:00:00Z');
+// The scheduler and the task list show data relative to the current date. The browser clock starts
+// at this moment in every test, so the screenshots do not change from day to day. Time still flows
+// from it.
+const FIXED_NOW = new Date('2026-11-16T10:00:00Z');
 
 // Screenshots are compared on CI only: the etalons are Linux renders, and a macOS or Windows
 // browser draws text differently. Set COMPARE_SCREENSHOTS=1 to compare them anyway.
-export const compareScreenshots = !!process.env.CI || !!process.env.COMPARE_SCREENSHOTS;
+const compareScreenshots = !!process.env.CI || process.env.COMPARE_SCREENSHOTS === '1';
 
 const toViewport = ([width, height]) => ({ width, height });
 
-// TestCafe acts on the first element a selector matches, and so do these helpers.
+// The helpers act on the first element a selector matches.
 const resolve = (page, target) => (typeof target === 'string' ? page.locator(target) : target).first();
 
 export const click = (page, target, options) => resolve(page, target).click(options);
 
 export const dblclick = (page, target, options) => resolve(page, target).dblclick(options);
 
-// TestCafe's typeText: clicks the input, puts the caret at the end of its text, or selects the text
-// to replace it, and types key by key.
+// Clicks the input, puts the caret at the end of its text, or selects the text to replace it, and
+// types key by key.
 export async function typeText(page, target, text, { replace = false } = {}) {
   const input = resolve(page, target);
 
@@ -36,9 +36,8 @@ export async function typeText(page, target, text, { replace = false } = {}) {
   await input.pressSequentially(text);
 }
 
-// The TestCafe tests waited for the Roboto and DXIcons font files to be requested and went on
-// after ten seconds even if they were not. This waits for the icon font and a text font of any
-// theme (Roboto in Material, Inter in Fluent) to be loaded, with the same fallback.
+// Waits for the icon font and a text font of any theme (Roboto in Material, Inter in Fluent) to be
+// loaded, and goes on after ten seconds even if they are not.
 async function waitForFonts(page) {
   try {
     await expect.poll(() => page.evaluate(async () => {
@@ -73,12 +72,12 @@ export async function forceResizeRecalculation(page, screenMode) {
   await waitForFrames(page);
 }
 
-export async function toggleEmbeddedClass(page, embedded) {
+async function toggleEmbeddedClass(page, embedded) {
   if (!embedded) return;
   await page.evaluate(() => document.body.classList.add('embedded'));
 }
 
-export const getPostfix = (embedded, screenMode, themeMode) => {
+const getPostfix = (embedded, screenMode, themeMode) => {
   let { theme } = process.env;
   theme = !themeMode ? theme : theme.replace(/\.(light|dark)$/, `.${themeMode}`);
 
@@ -168,18 +167,21 @@ export const compileDateValue = () => DateTime.fromJSDate(FIXED_NOW, { zone: 'ut
   .set({ weekday: 1 })
   .toFormat('yyyy/MM/dd');
 
-// The counterpart of createScreenshotsComparer from devextreme-screenshot-comparer: a mismatch
-// does not stop the test, which takes every screenshot and fails at its end with each mismatch
-// listed. The 'body' selector shoots the viewport, as the TestCafe etalons are viewport-sized.
+// A mismatch does not stop the test, which takes every screenshot and fails at its end with each
+// mismatch listed. The 'body' selector shoots the viewport, not the whole page. Without the
+// comparison, the screenshot is saved to the test's output folder and attached to the report.
 export const createScreenshotChecker = (page, testInfo) => async (name, selector = 'body') => {
   const fileName = `${name}.png`;
   const target = selector === 'body' ? page : resolve(page, selector);
 
   if (compareScreenshots) {
-    // An array keeps the name as is: a string name gets '=' and '.' replaced, and the etalon
-    // would no longer be named like its TestCafe counterpart.
+    // An array keeps the name as is: a string name gets '=' and '.' replaced.
     await expect.soft(target).toHaveScreenshot([fileName]);
   } else {
-    await testInfo.attach(fileName, { body: await target.screenshot(), contentType: 'image/png' });
+    const path = testInfo.outputPath(fileName);
+
+    // As toHaveScreenshot does, so the screenshot shows what the comparison would get.
+    await target.screenshot({ path, animations: 'disabled' });
+    await testInfo.attach(fileName, { path, contentType: 'image/png' });
   }
 };

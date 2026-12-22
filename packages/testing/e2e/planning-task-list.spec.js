@@ -45,8 +45,7 @@ test.describe('Planning List', () => {
       await click(page, TOOLBAR_HEADER); // for remove focus tab after click
       await takeScreenshot(`planning-task-kanban${postfix}`, 'body');
 
-      // In the narrow screen the menu button of the toolbar covers the Gantt tab. TestCafe
-      // clicked through it, and its 400px Gantt etalon showed the Kanban board.
+      // In the narrow screen the menu button of the toolbar covers the Gantt tab.
       if (screenMode[0] === 1280) {
         await dblclick(page, viewTabs.nth(2));
         await click(page, TOOLBAR_HEADER); // for remove focus tab after click

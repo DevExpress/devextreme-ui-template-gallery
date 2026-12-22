@@ -15,6 +15,7 @@ jspm_packages/
 *.user
 
 .DS_Store
+.idea
 build
 devextreme-ui-template-gallery
 packages/angular/src/resize-listener.js

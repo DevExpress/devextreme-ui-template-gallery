@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>DevExpress/devextreme-renovate-config"]
+  "extends": ["github>DevExpress/devextreme-renovate-config"],
+  "packageRules": [
+    {
+      "description": "The Playwright container of the CI job must match @playwright/test",
+      "groupName": "Playwright",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"]
+    }
+  ]
 }
