@@ -57,10 +57,10 @@ export default defineConfig({
   updateSnapshots: isCI ? 'missing' : 'none',
   expect: {
     timeout: 10000,
-    // The etalons are rendered in the CI container. The three apps lay some elements out with
-    // sub-pixel offsets of each other (the side menu, the header), which moves the text
-    // anti-aliasing, so one etalon for all of them allows 0.5% of the pixels to differ.
-    toHaveScreenshot: { maxDiffPixelRatio: 0.005, threshold: 0.2 },
+    // The etalons are rendered in the CI container, and one etalon serves all three apps, so a
+    // screenshot has to match it exactly. The threshold is how far the color of a pixel can be
+    // off before the pixel counts as different.
+    toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.2 },
   },
   use: {
     baseURL,
@@ -81,6 +81,9 @@ export default defineConfig({
         '--disable-bluetooth',
         '--disable-features=WebBluetooth,WebUSB,WebSerial',
         '--disable-web-security',
+        // Chrome renders text with subpixel anti-aliasing only in some layers, and which layer
+        // the text is in differs between the apps (the header, for one), so it is turned off.
+        '--disable-lcd-text',
       ],
     },
     trace: 'retain-on-failure',
