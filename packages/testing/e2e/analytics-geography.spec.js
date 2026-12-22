@@ -32,7 +32,6 @@ test.describe('Analytics Geography', () => {
       );
       await forceResizeRecalculation(page, screenMode);
       await setTheme(page, themeMode);
-      await click(page, '.content .dx-toolbar .toolbar-header'); // for remove focus tab after click
 
       await expect(page.locator('body.dx-device-generic')).toHaveCount(1);
       await removeFocus(page); // wait while scrollbar removed

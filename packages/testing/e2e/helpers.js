@@ -167,6 +167,10 @@ export const createScreenshotChecker = (page, testInfo) => async (name, selector
   const fileName = `${name}.png`;
   const target = selector === 'body' ? page : resolve(page, selector);
 
+  // A chart animates its series when its data changes and fades its labels in only after that.
+  // The screenshot stability check misses it when the visible part of the series does not move.
+  await expect(page.locator('.dxc-labels[opacity]:not([opacity="1"])')).toHaveCount(0);
+
   if (compareScreenshots) {
     // An array keeps the name as is: a string name gets '=' and '.' replaced.
     await expect.soft(target).toHaveScreenshot([fileName]);
