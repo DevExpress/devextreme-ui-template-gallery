@@ -189,6 +189,19 @@ function send(e: DxButtonTypes.ClickEvent): void {
     flex-direction: row-reverse;
   }
 
+  :deep(.circle[data-letters])::before {
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    margin: 2px 5px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .message {
     @include card-shadow();
 

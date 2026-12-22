@@ -9,16 +9,7 @@ import {
 } from './helpers.js';
 import { timeoutSecond } from '../config.js';
 
-const { project } = process.env;
 const BASE_URL = '/#/planning-task-details';
-
-// The page is disabled for every project: it differs between the apps, so the etalons that all
-// of them share cannot be recorded yet.
-const DISABLED_REASONS = {
-  angular: 'The page differs in React and Vue, so the shared etalons are not recorded',
-  react: 'The title is laid out differently, the dark theme form and the Messages tab differ',
-  vue: 'The title is cut at a different width at 400, the Messages tab is shorter',
-};
 
 const setEmbedded = async (page, embed, screenMode) => {
   if (embed) {
@@ -28,8 +19,6 @@ const setEmbedded = async (page, embed, screenMode) => {
 };
 
 test.describe('Planning Details', () => {
-  test.skip(true, DISABLED_REASONS[project]);
-
   forEachVariant(({
     embedded, screenMode, themeMode, postfix, title,
   }) => {
