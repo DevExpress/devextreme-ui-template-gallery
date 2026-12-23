@@ -137,6 +137,9 @@ export class PlanningSchedulerComponent implements OnInit {
     }
   }
   onCurrentViewChange = (view: DxSchedulerTypes.ViewType) => {
+    if (this.currentView === 'month' && view !== 'month') {
+      this.isRightPanelOpen = false;
+    }
     this.currentView = view;
 
     if (this.currentView === 'month' && !this.screen.sizes['screen-x-small']) {

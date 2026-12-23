@@ -115,7 +115,7 @@ import CardMessages from '@/components/library/card-messages.vue';
 import TaskForm from '@/components/library/task-form.vue';
 
 const DEFAULT_TASK_ID = 1;
-const taskName = ref('');
+const taskName = ref('Loading...');
 const taskData = ref<Task>();
 const isLoading = ref(false);
 const router = useRouter();

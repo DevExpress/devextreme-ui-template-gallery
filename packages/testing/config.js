@@ -1,12 +1,12 @@
 export const packages = [{
   name: 'angular',
-  port: 8080,
+  port: 4311,
 }, {
   name: 'react',
-  port: 8081,
+  port: 4312,
 }, {
   name: 'vue',
-  port: 8080,
+  port: 4313,
 }];
 
 export const fakeScreenSize = [900, 900];

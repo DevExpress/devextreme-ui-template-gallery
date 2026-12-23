@@ -131,6 +131,7 @@ const activityMenuItems: { text: string }[] = [
 
       .overflow-menu {
         position: absolute;
+        top: 10px;
         right: 15px;
       }
     }

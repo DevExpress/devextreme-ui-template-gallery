@@ -15,6 +15,7 @@ jspm_packages/
 *.user
 
 .DS_Store
+.idea
 build
 devextreme-ui-template-gallery
 packages/angular/src/resize-listener.js
@@ -24,8 +25,8 @@ packages/shell/src/app/themes.json
 packages/service/service/bin
 packages/service/service/obj
 packages/service/.vs
-packages/testing/pids.json
-packages/testing/screenshots
-packages/testing/testing
+packages/testing/test-results
+packages/testing/playwright-report
+packages/testing/new-etalons
 .env
 swa-cli.config.json

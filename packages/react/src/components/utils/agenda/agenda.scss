@@ -3,7 +3,7 @@
 
 .agenda {
   .agenda-header {
-    padding: var(--theme-padding);
+    padding: var(--content-padding);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -16,7 +16,9 @@
     }
 
     .date {
-      @include h2-header-text();
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
     }
   }
 

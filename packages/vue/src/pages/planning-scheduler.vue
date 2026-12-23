@@ -30,7 +30,7 @@
 
         <div class="scheduler-container">
           <dx-scheduler
-            ref="schedulerRef"
+            @initialized="onSchedulerInitialized"
             height="inherit"
             :adaptivity-enabled="!!screenInfo.isXSmall"
             :all-day-panel-mode="'allDay'"
@@ -95,7 +95,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue';
+import {
+  computed, ref, shallowRef, watchEffect,
+} from 'vue';
 import {
   DxButton,
   DxCalendar,
@@ -103,7 +105,7 @@ import {
   DxSpeedDialAction,
   DxTooltip,
 } from 'devextreme-vue';
-import { DxView, DxResource } from 'devextreme-vue/scheduler';
+import { DxView, DxResource, DxSchedulerTypes } from 'devextreme-vue/scheduler';
 import { formatDate } from 'devextreme/localization';
 import { screenInfo } from '@/utils/media-query';
 import LeftSidePanel from '@/components/utils/left-side-panel.vue';
@@ -121,7 +123,9 @@ interface AppointmentData { startDate: Date, calendarId?: string }
 interface SelectedAppointment { data: AppointmentData,
   target: HTMLElement | undefined }
 
-const schedulerRef = ref<InstanceType<typeof DxScheduler>>();
+// The instance is kept from the initialized event: the instance property of the component
+// keeps the value it had when first read, and it is first read before the widget is created.
+const scheduler = shallowRef<DxSchedulerTypes.InitializedEvent['component']>();
 const tooltipRef = ref<InstanceType<typeof DxTooltip>>();
 const currentDate = ref(new Date());
 const currentView = ref('workWeek');
@@ -155,12 +159,12 @@ const tooltipPosition = computed(() => {
 watchEffect(() => {
   const deps = [tasks.value, currentView.value, schedulerCurrentDate.value, isRightPanelOpen.value];
   if (deps.length) {
-    setTimeout(() => schedulerRef.value?.instance?.repaint());
+    setTimeout(() => scheduler.value?.repaint());
   }
 });
 
 watchEffect(() => {
-  const schedulerInstance = schedulerRef?.value?.instance;
+  const schedulerInstance = scheduler.value;
   const startViewDate = schedulerInstance?.getStartViewDate();
   const endViewDate = schedulerInstance?.getEndViewDate();
 
@@ -203,8 +207,12 @@ function onCalendarDateChange({ value }: { value: Date }): void {
   updateAgenda({ startDate: currentDate.value });
 }
 
+function onSchedulerInitialized({ component }: DxSchedulerTypes.InitializedEvent): void {
+  scheduler.value = component;
+}
+
 function showAppointmentCreationForm(appointment?: SelectedAppointment | null): void {
-  schedulerRef.value?.instance.showAppointmentPopup(appointment?.data, !appointment);
+  scheduler.value?.showAppointmentPopup(appointment?.data, !appointment);
 }
 
 function onSelectedDateChange(e?: Date): void {
@@ -307,7 +315,7 @@ function onCellClick({ cellData }: { cellData: AppointmentData }): void {
 }
 
 function showAppointmentTooltip(e: { itemData: AppointmentData, element: HTMLElement }): void {
-  schedulerRef.value?.instance.showAppointmentTooltip(e.itemData, e.element);
+  scheduler.value?.showAppointmentTooltip(e.itemData, e.element);
 }
 
 function editSelectedAppointment(): void {
@@ -316,7 +324,9 @@ function editSelectedAppointment(): void {
 }
 
 function deleteSelectedAppointment(appointmentData: AppointmentData): void {
-  schedulerRef.value?.instance.deleteAppointment(selectedAppointment.value?.data);
+  if (selectedAppointment.value) {
+    scheduler.value?.deleteAppointment(selectedAppointment.value.data);
+  }
   void tooltipRef.value?.instance.hide();
   agendaItems.value = findAllAppointmentsForDay(appointmentData);
 }

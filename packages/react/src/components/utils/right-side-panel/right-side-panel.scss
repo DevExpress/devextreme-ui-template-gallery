@@ -14,6 +14,7 @@
 
   &.open {
     flex: 0 1 var(--side-panel-width);
+    width: var(--side-panel-width);
     display: block;
     border: solid 1px var(--border-color);
     border-radius: 8px;

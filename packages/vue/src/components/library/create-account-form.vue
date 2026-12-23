@@ -54,12 +54,8 @@
         <template #default>
           <div class="policy-info">
             By creating an account, you agree to the
-            <router-link :to="props.redirectLink">
-              Terms of Service
-            </router-link> and
-            <router-link :to="props.redirectLink">
-              Privacy Policy
-            </router-link>
+            <router-link :to="props.redirectLink">Terms of Service</router-link> and
+            <router-link :to="props.redirectLink">Privacy Policy</router-link>
           </div>
         </template>
       </dx-item>
