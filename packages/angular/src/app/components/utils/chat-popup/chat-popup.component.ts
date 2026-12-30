@@ -76,6 +76,8 @@ export class ChatPopupComponent implements OnDestroy {
 
   isLarge = signal(this.screen.sizes['screen-large']);
 
+  popupAnimation = signal<PopupAnimation>(this.createPopupAnimation());
+
   private screenSubscription: Subscription = this.screen.screenChanged.subscribe(({
     isLarge,
     isXLarge,
@@ -104,8 +106,6 @@ export class ChatPopupComponent implements OnDestroy {
     of: POPUP_CONTAINER,
     offset: '-32 -24',
   };
-
-  popupAnimation = signal<PopupAnimation>(this.createPopupAnimation());
 
   ngOnDestroy(): void {
     this.screenSubscription.unsubscribe();

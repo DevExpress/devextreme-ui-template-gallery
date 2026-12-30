@@ -22,14 +22,14 @@ export class ChatFloatingButtonComponent implements OnDestroy {
 
   private screen = inject(ScreenService);
 
+  isLarge = signal(this.screen.sizes['screen-large']);
+
   private screenSubscription: Subscription = this.screen.screenChanged.subscribe(({
     isLarge,
     isXLarge,
   }) => {
     this.isLarge.set(isLarge || isXLarge);
   });
-
-  isLarge = signal(this.screen.sizes['screen-large']);
 
   ngOnDestroy(): void {
     this.screenSubscription.unsubscribe();
