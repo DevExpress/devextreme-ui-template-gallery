@@ -4,6 +4,7 @@ import {
   inject,
   OnDestroy,
   Output,
+  signal,
 } from '@angular/core';
 import { DxSpeedDialActionModule } from 'devextreme-angular';
 import { Subscription } from 'rxjs';
@@ -21,14 +22,14 @@ export class ChatFloatingButtonComponent implements OnDestroy {
 
   private screen = inject(ScreenService);
 
+  isLarge = signal(this.screen.sizes['screen-large']);
+
   private screenSubscription: Subscription = this.screen.screenChanged.subscribe(({
     isLarge,
     isXLarge,
   }) => {
-    this.isLarge = isLarge || isXLarge;
+    this.isLarge.set(isLarge || isXLarge);
   });
-
-  isLarge = this.screen.sizes['screen-large'];
 
   ngOnDestroy(): void {
     this.screenSubscription.unsubscribe();
