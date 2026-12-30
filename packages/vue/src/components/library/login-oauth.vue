@@ -23,10 +23,7 @@ import { themeService } from '@/theme/theme-service';
 
 const { currentTheme } = themeService;
 
- 
-const buttonStylingMode = computed<DxButtonTypes.ButtonStyle>(() => {
-  return currentTheme.value === 'dark' ? 'outlined' : 'contained';
-});
+const buttonStylingMode = computed<DxButtonTypes.ButtonStyle>(() => (currentTheme.value === 'dark' ? 'outlined' : 'contained'));
 
 </script>
 

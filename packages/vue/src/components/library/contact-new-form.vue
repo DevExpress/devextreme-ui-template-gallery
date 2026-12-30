@@ -125,7 +125,7 @@ watch(
   },
 );
 
-defineExpose<{getNewContactData:() => ContactBase}>({
+defineExpose<{ getNewContactData: () => ContactBase }>({
   getNewContactData: () => newContactData,
 });
 </script>

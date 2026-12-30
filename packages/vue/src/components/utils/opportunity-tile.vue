@@ -25,7 +25,7 @@ const props = defineProps<{
   data: Opportunity
 }>();
 
-const opportunityClick = () => {
+const opportunityClick = (): void => {
   notify('Click opportunity event');
 };
 </script>

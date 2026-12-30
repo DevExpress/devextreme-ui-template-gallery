@@ -46,15 +46,15 @@ const props = withDefaults(defineProps<{
   task: () => null,
 });
 
-const getAvatarText = (name: string) => name.split(' ').map((namePart) => namePart[0]).join('');
+const getAvatarText = (name: string): string => name.split(' ').map((namePart) => namePart[0]).join('');
 
-const notifyByCard = (event: {event: Event}) => {
+const notifyByCard = (event: { event: Event }): void => {
   event.event.stopPropagation();
   notify(`Edit '${props.task?.text}' card event`);
 };
 
-const navigateToDetails = () => {
-  router.push(`/planning-task-details?id=${props.task?.id}`);
+const navigateToDetails = (): void => {
+  void router.push(`/planning-task-details?id=${props.task?.id}`);
 };
 </script>
 

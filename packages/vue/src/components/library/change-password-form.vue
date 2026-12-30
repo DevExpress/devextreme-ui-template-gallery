@@ -80,7 +80,7 @@ const formData = reactive({
 
 recoveryCode.value = route.params.recoveryCode;
 
-async function onSubmit() {
+async function onSubmit(): Promise<void> {
   const { password } = formData;
   loading.value = true;
 
@@ -88,13 +88,13 @@ async function onSubmit() {
   loading.value = false;
 
   if (result.isOk) {
-    router.push('/sign-in');
+    void router.push('/sign-in');
   } else {
     notify(result.message, 'error', 2000);
   }
 }
 
-function confirmPassword(e: {value: ''}) {
+function confirmPassword(e: { value: '' }): boolean {
   return e.value === formData.password;
 }</script>
 

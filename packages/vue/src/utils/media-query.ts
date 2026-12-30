@@ -30,7 +30,7 @@ const handlers = new Set<Handler>();
   });
 });
 
-export const sizes = () => ({
+export const sizes = (): Record<string, boolean> => ({
   'screen-x-small': xSmallMedia.matches,
   'screen-small': smallMedia.matches,
   'screen-medium': mediumMedia.matches,
@@ -38,7 +38,7 @@ export const sizes = () => ({
 });
 
 function getScreenSizeInfo(): ScreenSizeInfo {
-  const screenSizes: {[key: string]: boolean} = sizes();
+  const screenSizes: { [key: string]: boolean } = sizes();
   return {
     isXSmall: screenSizes['screen-x-small'],
     isSmall: screenSizes['screen-small'],
@@ -48,7 +48,7 @@ function getScreenSizeInfo(): ScreenSizeInfo {
   };
 }
 
-export function getSizeQualifier(width: number) {
+export function getSizeQualifier(width: number): 'xs' | 'sm' | 'md' | 'lg' {
   if (width <= 420) return 'xs';
   if (width <= 992) return 'sm';
   if (width < 1200) return 'md';
@@ -57,9 +57,9 @@ export function getSizeQualifier(width: number) {
 
 export const screenInfo = ref(getScreenSizeInfo());
 
-export const subscribe = (handler:Handler) => handlers.add(handler);
+export const subscribe = (handler:Handler): Set<Handler> => handlers.add(handler);
 
-export const unsubscribe = (handler:Handler) => handlers.delete(handler);
+export const unsubscribe = (handler:Handler): boolean => handlers.delete(handler);
 
 subscribe(() => {
   screenInfo.value = getScreenSizeInfo();

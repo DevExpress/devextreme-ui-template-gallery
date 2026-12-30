@@ -81,7 +81,7 @@ const formData = reactive({
   email: '',
 });
 
-async function onSubmit() {
+async function onSubmit(): Promise<void> {
   const { email } = formData;
   loading.value = true;
 
@@ -89,7 +89,7 @@ async function onSubmit() {
   loading.value = false;
 
   if (result.isOk) {
-    router.push(props.buttonLink);
+    void router.push(props.buttonLink);
     notify(notificationText, 'success', 2500);
   } else {
     notify(result.message, 'error', 2000);

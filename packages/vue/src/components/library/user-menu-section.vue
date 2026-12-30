@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import DxList from 'devextreme-vue/list';
+import DxList, { type DxListTypes } from 'devextreme-vue/list';
 import { ref } from 'vue';
 
 withDefaults(defineProps<{
@@ -35,14 +35,16 @@ withDefaults(defineProps<{
   user: object,
 }>(), {
   showAvatar: false,
-  menuItems: [],
-  user: {},
+  menuItems: () => [],
+  user: () => ({}),
 });
 
 const userInfoListRef = ref(null);
-const onItemClick = ({ itemData }) => itemData.onClick();
+const onItemClick = ({ itemData }: DxListTypes.ItemClickEvent): void => {
+  itemData.onClick();
+};
 
-function focusList() {
+function focusList(): void {
   userInfoListRef.value.instance.focus();
 }
 

@@ -7,7 +7,7 @@ import { router } from './router';
 import 'devexpress-gantt/dist/dx-gantt.css';
 import './styles.scss';
 
-themeService.setAppTheme().then(() => {
+void themeService.setAppTheme().then(() => {
   const app = createApp(App);
 
   app.use(router);

@@ -83,7 +83,7 @@ const emit = defineEmits(['tab-change']);
 const [initialStartDate, initialEndDate] = analyticsPanelItems[4].value.split('/');
 const selectedIndex = ref(4);
 
-const selectionChange = (e: DxTabsTypes.SelectionChangedEvent) => {
+const selectionChange = (e: DxTabsTypes.SelectionChangedEvent): void => {
   const selectedItem = e.addedItems[0];
 
   selectedIndex.value = analyticsPanelItems.findIndex(({ key }) => key === selectedItem.key);

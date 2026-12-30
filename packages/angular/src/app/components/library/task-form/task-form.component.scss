@@ -7,6 +7,12 @@
     .dx-dropdowneditor-field-before-template-wrapper {
       min-width: 0;
 
+      /* The template wrapper and the component host stand between the flex wrapper and the
+         indicator, which would be laid out inline and get a line box 0.42px taller than itself. */
+      status-indicator {
+        display: flex;
+      }
+
       .status.status-indicator {
         display: inline-flex;
         align-items: center;

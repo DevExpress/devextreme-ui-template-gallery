@@ -54,7 +54,7 @@ import type { Message } from '@/types/messages';
 import ContactActivities from '@/components/library/card-activities.vue';
 import CardNotes from '@/components/library/card-notes.vue';
 import CardMessages from '@/components/library/card-messages.vue';
- 
+
 import { getContactMessages } from 'dx-template-gallery-data';
 import CardTasks from '@/components/library/card-tasks.vue';
 import CardOpportunities from '@/components/library/card-opportunities.vue';
@@ -76,7 +76,7 @@ const props = withDefaults(defineProps<{
 const isMessagesLoading = ref<boolean>(true);
 const messages = ref<Message[]>([]);
 
-async function loadMessages() {
+async function loadMessages(): Promise<void> {
   if (!props.contactId) return;
 
   isMessagesLoading.value = true;
@@ -86,7 +86,7 @@ async function loadMessages() {
 }
 
 onMounted(() => {
-  loadMessages();
+  void loadMessages();
 });
 </script>
 

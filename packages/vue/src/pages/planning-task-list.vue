@@ -139,7 +139,6 @@ import {
   DxItem as DxToolbarItem,
 } from 'devextreme-vue/toolbar';
 
- 
 import { getTasks, getFilteredTasks } from 'dx-template-gallery-data';
 import { taskPanelItems, TaskPanelItemsIds } from '@/types/resource';
 import type { Task } from '@/types/task';
@@ -168,12 +167,16 @@ const kanbanData = ref<Task[]>([]);
 const ganttData = ref<Task[]>([]);
 const isNewTaskPopupOpened = ref(false);
 
-const addTask = () => {
+const addTask = (): void => {
   isNewTaskPopupOpened.value = true;
 };
-const chooseColumnDataGrid = () => tasksGridCmp.value.showColumnChooser();
-const searchDataGrid = (e: DxTextBoxTypes.InputEvent) => tasksGridCmp.value.search(e.component.option('text'));
-const exportToPdf = () => {
+const chooseColumnDataGrid = (): void => {
+  tasksGridCmp.value.showColumnChooser();
+};
+const searchDataGrid = (e: DxTextBoxTypes.InputEvent): void => {
+  tasksGridCmp.value.search(e.component.option('text'));
+};
+const exportToPdf = (): void => {
   ({
     grid: tasksGridCmp,
     gantt: tasksGanttCmp,
@@ -181,11 +184,11 @@ const exportToPdf = () => {
   })[activeTabId.value]?.value.exportToPdf();
 };
 
-const exportToXlsx = () => {
+const exportToXlsx = (): void => {
   tasksGridCmp.value.exportToXlsx();
 };
 
-const loadFilteredTasksAsync = async () => {
+const loadFilteredTasksAsync = async (): Promise<void> => {
   isLoading.value = true;
 
   const filteredTasks = await getFilteredTasks();
@@ -195,7 +198,7 @@ const loadFilteredTasksAsync = async () => {
   isLoading.value = false;
 };
 
-const loadTasksAsync = async () => {
+const loadTasksAsync = async (): Promise<void> => {
   isLoading.value = true;
   const tasks = await getTasks();
 
@@ -215,20 +218,20 @@ const paramToView: Record<string, string> = Object.fromEntries(
   Object.entries(viewToParam).map(([k, v]) => [v, k]),
 );
 
-const updateFlags = () => {
+const updateFlags = (): void => {
   const tabId = taskPanelItems.find((item) => displayTaskComponent.value === item.text)?.id;
   activeTabId.value = tabId || 'grid';
   selectedIndex.value = taskPanelItems.findIndex((i) => i.text === displayTaskComponent.value) || 0;
 };
 
-const setQueryParam = () => {
+const setQueryParam = (): void => {
   const qp = viewToParam[displayTaskComponent.value];
   if (route.query.view !== qp) {
-    router.replace({ query: { ...route.query, view: qp } });
+    void router.replace({ query: { ...route.query, view: qp } });
   }
 };
 
-const syncFromRoute = () => {
+const syncFromRoute = (): void => {
   const qp = route.query.view as string | undefined;
   if (qp && paramToView[qp] && paramToView[qp] !== displayTaskComponent.value) {
     displayTaskComponent.value = paramToView[qp];
@@ -240,24 +243,24 @@ const syncFromRoute = () => {
 
 watch(() => route.query.view, () => syncFromRoute());
 
-const tabValueChange = (e: DxTabsTypes.ItemClickEvent) => {
+const tabValueChange = (e: DxTabsTypes.ItemClickEvent): void => {
   const { itemData } = e;
   displayTaskComponent.value = itemData.text;
   updateFlags();
   setQueryParam();
 
   if (activeTabId.value !== 'grid' && kanbanData.value.length === 0) {
-    loadFilteredTasksAsync();
+    void loadFilteredTasksAsync();
   } else if (activeTabId.value === 'grid' && gridData.value.length === 0) {
-    loadTasksAsync();
+    void loadTasksAsync();
   }
 };
 
-const reload = () => {
+const reload = (): void => {
   tasksGridCmp.value.refresh();
 };
 
-const onSaveNewTask = () => {
+const onSaveNewTask = (): void => {
   notify(
     {
       message: `New task "${taskFormCmp.value?.getNewTaskData().text}" saved`,
@@ -271,11 +274,11 @@ const onSaveNewTask = () => {
 
 syncFromRoute();
 
-const initLoad = () => {
+const initLoad = (): void => {
   if (activeTabId.value === 'grid' && gridData.value.length === 0) {
-    loadTasksAsync();
+    void loadTasksAsync();
   } else if (kanbanData.value.length === 0 || ganttData.value.length === 0) {
-    loadFilteredTasksAsync();
+    void loadFilteredTasksAsync();
   }
 };
 

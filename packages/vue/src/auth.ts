@@ -12,10 +12,10 @@ export const defaultUser: UserInfo = {
   avatarUrl: 'https://js.devexpress.com/Demos/WidgetsGallery/JSDemos/images/employees/01.png',
 };
 
-export type AuthUser = {isOk: boolean, data?: UserInfo | null};
+export interface AuthUser { isOk: boolean, data?: UserInfo | null }
 
 interface AuthInfo {
-  _user: UserInfo | null,
+  user: UserInfo | null,
   loggedIn: () => boolean,
   logOut: () => Promise<void>,
   logIn: (email:string, password: string) => Promise<Record<string, unknown>>
@@ -26,19 +26,19 @@ interface AuthInfo {
 }
 
 export const authInfo: AuthInfo = {
-  _user: defaultUser,
+  user: defaultUser,
   loggedIn() {
-    return !!this._user;
+    return !!this.user;
   },
-   
+
   async logIn(email: string, password: string) {
     try {
       // Send request
-      this._user = { ...defaultUser, email };
+      this.user = { ...defaultUser, email };
 
       return {
         isOk: true,
-        data: this._user,
+        data: this.user,
       };
     } catch {
       return {
@@ -49,7 +49,7 @@ export const authInfo: AuthInfo = {
   },
 
   async logOut() {
-    /* this._user = null; */
+    /* this.user = null; */
   },
 
   async getUser() {
@@ -58,7 +58,7 @@ export const authInfo: AuthInfo = {
 
       return {
         isOk: true,
-        data: this._user,
+        data: this.user,
       };
     } catch {
       return {

@@ -35,7 +35,7 @@ import { DxList, DxCheckBox } from 'devextreme-vue';
 import { watchEffect } from 'vue';
 
 const props = withDefaults(defineProps<{
-  dataSource: {items: Record<string, unknown>[]}[],
+  dataSource: { items: Record<string, unknown>[] }[],
 }>(), {
   dataSource: () => [],
 });
@@ -48,7 +48,7 @@ watchEffect(() => {
 
 const emit = defineEmits(['listSelectionChanged']);
 
-function selectionChanged(item: Record<string, unknown>, { value }: { value: boolean }) {
+function selectionChanged(item: Record<string, unknown>, { value }: { value: boolean }): void {
   selectedItems = value ? [...selectedItems, item] : selectedItems.filter((el) => el !== item);
   emit('listSelectionChanged', selectedItems);
 }

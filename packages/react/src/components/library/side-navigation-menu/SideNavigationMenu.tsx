@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 
-import { TreeView, TreeViewRef } from 'devextreme-react/tree-view';
+import { TreeView, TreeViewRef, TreeViewTypes } from 'devextreme-react/tree-view';
 
 import { AppFooter } from '../..';
 import { navigation } from '../../../app-navigation';
@@ -14,6 +14,18 @@ import './SideNavigationMenu.scss';
 import * as events from 'devextreme/events';
 
 export type { SideNavigationItem };
+
+type MenuNode = TreeViewTypes.Node<SideNavigationItem, string>;
+
+const findNode = (nodes: MenuNode[] | undefined, key: string): MenuNode | undefined => {
+  for (const node of nodes ?? []) {
+    const found = node.key === key ? node : findNode(node.children, key);
+    if (found) {
+      return found;
+    }
+  }
+  return undefined;
+};
 
 export const SideNavigationMenu = (
   props: React.PropsWithChildren<SideNavigationMenuProps>
@@ -63,7 +75,12 @@ export const SideNavigationMenu = (
 
     if (currentPath !== undefined) {
       treeView.selectItem(currentPath);
-      treeView.expandItem(currentPath);
+      // The group of the current page is expanded, not the page item: the item has no children,
+      // and an expanded item gets an empty list of them, which makes it 1px taller.
+      const group = findNode(treeView.getNodes(), currentPath)?.parent;
+      if (group?.itemData) {
+        treeView.expandItem(group.itemData);
+      }
     }
 
     if (compactMode) {

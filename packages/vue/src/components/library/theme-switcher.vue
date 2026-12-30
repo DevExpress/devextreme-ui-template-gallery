@@ -13,7 +13,7 @@ import { themeService } from '@/theme/theme-service';
 
 const { currentTheme } = themeService;
 
-function onClickButton() {
+function onClickButton(): void {
   themeService.switchAppTheme();
 }
 </script>

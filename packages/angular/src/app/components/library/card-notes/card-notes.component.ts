@@ -34,7 +34,6 @@ export class CardNotesComponent {
 
   nodeText = '';
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   add = (e: any) => {
     if (!e.validationGroup.validate().isValid) {
       return;

@@ -137,6 +137,9 @@ export class PlanningSchedulerComponent implements OnInit {
     }
   }
   onCurrentViewChange = (view: DxSchedulerTypes.ViewType) => {
+    if (this.currentView === 'month' && view !== 'month') {
+      this.isRightPanelOpen = false;
+    }
     this.currentView = view;
 
     if (this.currentView === 'month' && !this.screen.sizes['screen-x-small']) {
@@ -273,7 +276,6 @@ export class PlanningSchedulerComponent implements OnInit {
   deleteSelectedAppointment(appointmentData: AgendaDateRef) {
     const appointment = this.selectedAppointment?.data;
     if (appointment) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       this.schedulerRef?.instance.deleteAppointment(appointment as any);
     }
     this.tooltipRef?.instance.hide();

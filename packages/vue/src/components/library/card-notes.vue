@@ -40,7 +40,8 @@
             <div class="message-list">
               <div
                 class="note dx-card"
-                v-for="note in items"
+                v-for="(note, index) in items"
+                :key="index"
               >
                 <div class="note-title">
                   <div>{{ formatDate(new Date(note.date)) }} - {{ note.manager }}</div>
@@ -100,7 +101,7 @@ watch(
   },
 );
 
-function addNote(e: DxButtonTypes.ClickEvent) {
+function addNote(e: DxButtonTypes.ClickEvent): void {
   if (!e.validationGroup.validate().isValid) {
     return;
   }
@@ -115,7 +116,7 @@ function addNote(e: DxButtonTypes.ClickEvent) {
   e.validationGroup.reset();
 }
 
-async function loadData() {
+async function loadData(): Promise<void> {
   if (props.contactId == null) {
     return;
   }
@@ -127,7 +128,7 @@ async function loadData() {
 
 onMounted(() => {
   if (props.contactId) {
-    loadData();
+    void loadData();
   }
 });
 </script>

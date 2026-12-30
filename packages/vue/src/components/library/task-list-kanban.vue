@@ -3,6 +3,7 @@
     class="scrollable-board"
     show-scrollbar="always"
     direction="both"
+    @initialized="onBoardInitialized"
   >
     <dx-sortable
       class="sortable-lists"
@@ -12,7 +13,8 @@
     >
       <div
         class="list"
-        v-for="board in kanbanDataSource"
+        v-for="(board, boardIndex) in kanbanDataSource"
+        :key="boardIndex"
       >
         <div class="list-title theme-text-color">
           <span>{{ board.name }}</span>
@@ -31,7 +33,10 @@
             @reorder="onTaskDrop"
             @add="onTaskDrop"
           >
-            <div v-for="task in board.cards">
+            <div
+              v-for="(task, taskIndex) in board.cards"
+              :key="taskIndex"
+            >
               <task-kanban-card
                 class="dx-card"
                 :task="task"
@@ -55,10 +60,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, shallowRef, watch } from 'vue';
 import 'jspdf-autotable';
 import { Task, TaskStatus, taskStatusList } from '@/types/task';
-import { DxScrollView } from 'devextreme-vue/scroll-view';
+import { DxScrollView, DxScrollViewTypes } from 'devextreme-vue/scroll-view';
 import { DxSortable, DxSortableTypes } from 'devextreme-vue/sortable';
 import { DxButton } from 'devextreme-vue/button';
 
@@ -79,7 +84,7 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits(['add-task']);
 
 const statuses = taskStatusList;
-const boardMenuItems: Array<{ text: string }> = [
+const boardMenuItems: { text: string }[] = [
   { text: 'Add card' },
   { text: 'Copy list' },
   { text: 'Move list' },
@@ -99,18 +104,26 @@ const kanbanDataSource = computed(
   () => (props.tasks ? fillOutBoard(props.tasks) : []),
 );
 
-function onListReorder(e: DxSortableTypes.ReorderEvent) {
+// The tasks can come after the board is created, and the scroll view measures its content only
+// when it is created, so it is measured again once the tasks are rendered.
+const boardScrollView = shallowRef<DxScrollViewTypes.InitializedEvent['component']>();
+function onBoardInitialized({ component }: DxScrollViewTypes.InitializedEvent): void {
+  boardScrollView.value = component;
+}
+watch(kanbanDataSource, () => boardScrollView.value?.update(), { flush: 'post' });
+
+function onListReorder(e: DxSortableTypes.ReorderEvent): void {
   const { fromIndex, toIndex } = e;
   const list = kanbanDataSource.value.splice(fromIndex, 1)[0];
   kanbanDataSource.value.splice(toIndex, 0, list);
 }
 
-function onTaskDragStart(e: DxSortableTypes.DragStartEvent) {
+function onTaskDragStart(e: DxSortableTypes.DragStartEvent): void {
   const { fromData, fromIndex } = e;
   e.itemData = fromData.cards[fromIndex];
 }
 
-function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent) {
+function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent): void {
   const {
     fromData, toData, fromIndex, toIndex, itemData,
   } = e;
@@ -121,7 +134,7 @@ function onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent) 
   toData.cards.splice(toIndex, 0, itemData);
 }
 
-const addTask = () => {
+const addTask = (): void => {
   emit('add-task');
 };
 </script>

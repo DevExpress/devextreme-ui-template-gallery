@@ -24,7 +24,7 @@ import { computed } from 'vue';
 import { Duration } from 'luxon';
 
 const props = withDefaults(defineProps<{
-  appointment: {startDate: Date},
+  appointment: { startDate: Date },
   resources: Record<string, unknown>[],
 }>(), {
   items: () => ({}),

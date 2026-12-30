@@ -101,10 +101,7 @@ import { themeService } from '@/theme/theme-service';
 
 const { currentTheme } = themeService;
 
- 
-const buttonStylingMode = computed<DxButtonTypes.ButtonStyle>(() => {
-  return currentTheme.value === 'dark' ? 'outlined' : 'contained';
-});
+const buttonStylingMode = computed<DxButtonTypes.ButtonStyle>(() => (currentTheme.value === 'dark' ? 'outlined' : 'contained'));
 
 const props = defineProps<{
   resetLink?: string,
@@ -119,11 +116,11 @@ const formData = reactive({
 });
 const loading = ref(false);
 
-function onCreateAccountClick() {
-  router.push(props.createAccountLink);
+function onCreateAccountClick(): void {
+  void router.push(props.createAccountLink);
 }
 
-async function onSubmit() {
+async function onSubmit(): Promise<void> {
   const { email, password } = formData;
   loading.value = true;
   const result = await auth.logIn(email, password);
@@ -131,7 +128,7 @@ async function onSubmit() {
     loading.value = false;
     notify(result.message, 'error', 2000);
   } else {
-    router.push('/');
+    void router.push('/');
   }
 }
 </script>

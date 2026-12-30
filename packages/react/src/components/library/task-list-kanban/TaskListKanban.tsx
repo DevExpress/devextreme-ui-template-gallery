@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, {
+  useState, useEffect, useCallback, useRef,
+} from 'react';
 
-import ScrollView from 'devextreme-react/scroll-view';
+import ScrollView, { ScrollViewRef } from 'devextreme-react/scroll-view';
 import {
   Sortable,
   SortableRef,
@@ -104,6 +106,13 @@ export const TaskListKanban = React.forwardRef<SortableRef, PlanningProps>(
       });
       setLists(initialLists);
     }, [dataSource]);
+
+    // The board is first rendered with no lists, and the scroll view measures its content only
+    // when it is created, so it is measured again once the lists are rendered.
+    const scrollViewRef = useRef<ScrollViewRef>(null);
+    useEffect(() => {
+      scrollViewRef.current?.instance().update();
+    }, [lists]);
     const onListReorder = useCallback(
       ({ fromIndex, toIndex }: SortableTypes.ReorderEvent) => {
         setLists(reorder(lists, lists[fromIndex], fromIndex, toIndex));
@@ -143,7 +152,7 @@ export const TaskListKanban = React.forwardRef<SortableRef, PlanningProps>(
 
     return (
       <div id='kanban' className='kanban'>
-        <ScrollView direction='both' showScrollbar='always'>
+        <ScrollView ref={scrollViewRef} direction='both' showScrollbar='always'>
           <Sortable
             ref={ref}
             itemOrientation='horizontal'

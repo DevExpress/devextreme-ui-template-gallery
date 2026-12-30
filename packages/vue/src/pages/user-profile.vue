@@ -263,37 +263,37 @@ watch(profileData, (value) => {
   }, 0);
 });
 
-Promise.all([getProfile(22), getSupervisors()]).then(([profile, supervisors]) => {
+void Promise.all([getProfile(22), getSupervisors()]).then(([profile, supervisors]) => {
   profileData.value = profile;
   supervisorsList.value = supervisors;
   savedData = { ...profile };
   isLoading.value = false;
 });
 
-function changePassword() {
+function changePassword(): void {
   isChangePasswordPopupVisible.value = true;
 }
 
-function scroll({ reachedTop = false }) {
+function scroll({ reachedTop = false }): void {
   isContentScrolled.value = !reachedTop;
 }
 
-function dataChanged() {
+function dataChanged(): void {
   isDataChanged.value = true;
 }
 
-function save() {
+function save(): void {
   notify({ message: 'Data saved', position: { at: 'bottom center', my: 'bottom center' } }, 'success');
   isDataChanged.value = false;
   savedData = { ...profileData.value };
 }
 
-function cancel() {
+function cancel(): void {
   profileData.value = { ...savedData } as Profile;
 }
 
-function copyToClipboard(text: string, { event }: { event: Event }) {
-  window.navigator.clipboard?.writeText(text);
+function copyToClipboard(text: string, { event }: { event: Event }): void {
+  void window.navigator.clipboard?.writeText(text);
   const tipText = 'Text copied';
   notify(
     {
@@ -452,6 +452,5 @@ function copyToClipboard(text: string, { event }: { event: Event }) {
     }
   }
 }
-
 
 </style>

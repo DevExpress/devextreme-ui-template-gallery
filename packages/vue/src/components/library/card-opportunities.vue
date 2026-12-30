@@ -26,7 +26,8 @@
           <div class="opportunities-container">
             <div
               class="opportunities"
-              v-for="item in activeItems"
+              v-for="(item, index) in activeItems"
+              :key="index"
             >
               <opportunity-tile :data="item" />
             </div>
@@ -40,7 +41,8 @@
           <div class="opportunities-container">
             <div
               class="opportunities"
-              v-for="item in closedItems"
+              v-for="(item, index) in closedItems"
+              :key="index"
             >
               <opportunity-tile :data="item" />
             </div>
@@ -55,7 +57,7 @@
 import { onMounted, ref } from 'vue';
 import { DxButton } from 'devextreme-vue/button';
 import DxLoadPanel from 'devextreme-vue/load-panel';
- 
+
 import { getActiveContactOpportunities, getClosedContactOpportunities } from 'dx-template-gallery-data';
 import type { Opportunity } from '@/types/opportunities';
 import OpportunityTile from '../utils/opportunity-tile.vue';
@@ -70,7 +72,7 @@ const activeItems = ref<Opportunity[]>([]);
 const closedItems = ref<Opportunity[]>([]);
 const isLoading = ref<boolean>(false);
 
-async function loadData() {
+async function loadData(): Promise<void> {
   if (!props.contactId) return;
   isLoading.value = true;
 
@@ -85,7 +87,7 @@ async function loadData() {
 }
 
 onMounted(() => {
-  loadData();
+  void loadData();
 });
 </script>
 

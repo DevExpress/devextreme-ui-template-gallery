@@ -227,7 +227,7 @@ const filterStatusList = ['All', ...contactStatusList];
 type FilterContactStatus = typeof filterStatusList[number];
 
 const contactNewFormCmp = ref<InstanceType<typeof ContactNewForm>>();
-const panelData = ref<Array<Contact> | null>(null);
+const panelData = ref<Contact[] | null>(null);
 const isPanelOpened = ref(false);
 const dataGrid = ref<InstanceType<typeof DxDataGrid> | null>(null);
 
@@ -236,10 +236,10 @@ const focusedRowKey = ref(null);
 
 const dataSource = new DataSource({
   key: 'id',
-  load: () => getContacts(),
+  load: (): Promise<Contact[]> => getContacts(),
 });
 
-const rowClick = (e: DxDataGridTypes.RowClickEvent) => {
+const rowClick = (e: DxDataGridTypes.RowClickEvent): void => {
   if (e.data.id) {
     panelData.value = e.data;
     isPanelOpened.value = true;
@@ -247,11 +247,11 @@ const rowClick = (e: DxDataGridTypes.RowClickEvent) => {
   }
 };
 
-const addContact = () => {
+const addContact = (): void => {
   isAddContactPopupOpened.value = true;
 };
 
-const filterByStatus = (e: DxDropDownButtonTypes.SelectionChangedEvent) => {
+const filterByStatus = (e: DxDropDownButtonTypes.SelectionChangedEvent): void => {
   const { item: status }: { item: FilterContactStatus } = e;
 
   if (status === 'All') {
@@ -261,10 +261,10 @@ const filterByStatus = (e: DxDropDownButtonTypes.SelectionChangedEvent) => {
   }
 };
 
-const onExporting = (e: DxDataGridTypes.ExportingEvent) => {
+const onExporting = (e: DxDataGridTypes.ExportingEvent): void => {
   if (e.format === 'pdf') {
     const doc = new JsPdf();
-    exportDataGridToPdf({
+    void exportDataGridToPdf({
       jsPDFDocument: doc,
       component: e.component,
     }).then(() => {
@@ -274,12 +274,12 @@ const onExporting = (e: DxDataGridTypes.ExportingEvent) => {
     const workbook = new Workbook();
     const worksheet = workbook.addWorksheet('Contacts');
 
-    exportDataGridToXLSX({
+    void exportDataGridToXLSX({
       component: e.component,
       worksheet,
       autoFilterEnabled: true,
     }).then(() => {
-      workbook.xlsx.writeBuffer().then((buffer) => {
+      void workbook.xlsx.writeBuffer().then((buffer) => {
         saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Contacts.xlsx');
       });
     });
@@ -287,15 +287,15 @@ const onExporting = (e: DxDataGridTypes.ExportingEvent) => {
   }
 };
 
-const onPanelPinChanged = () => {
+const onPanelPinChanged = (): void => {
   dataGrid.value?.instance.updateDimensions();
 };
 
-const refresh = () => {
-  dataSource.reload();
+const refresh = (): void => {
+  void dataSource.reload();
 };
 
-const customizePhoneCell = (cellInfo: {value: string}) => {
+const customizePhoneCell = (cellInfo: { value: string }): string | undefined => {
   const { value } = cellInfo;
 
   if (!value) {
@@ -305,7 +305,7 @@ const customizePhoneCell = (cellInfo: {value: string}) => {
   return formatPhone(value.toString());
 };
 
-const onSaveContactNewForm = () => {
+const onSaveContactNewForm = (): void => {
   const { firstName, lastName } = contactNewFormCmp.value.getNewContactData();
 
   notify(
@@ -319,7 +319,7 @@ const onSaveContactNewForm = () => {
   isAddContactPopupOpened.value = false;
 };
 
-const onClose = () => {
+const onClose = (): void => {
   isPanelOpened.value = false;
   focusedRowKey.value = null;
 };

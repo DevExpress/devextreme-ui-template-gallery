@@ -30,7 +30,7 @@
 
         <div class="scheduler-container">
           <dx-scheduler
-            ref="schedulerRef"
+            @initialized="onSchedulerInitialized"
             height="inherit"
             :adaptivity-enabled="!!screenInfo.isXSmall"
             :all-day-panel-mode="'allDay'"
@@ -95,7 +95,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue';
+import {
+  computed, ref, shallowRef, watchEffect,
+} from 'vue';
 import {
   DxButton,
   DxCalendar,
@@ -103,7 +105,7 @@ import {
   DxSpeedDialAction,
   DxTooltip,
 } from 'devextreme-vue';
-import { DxView, DxResource } from 'devextreme-vue/scheduler';
+import { DxView, DxResource, DxSchedulerTypes } from 'devextreme-vue/scheduler';
 import { formatDate } from 'devextreme/localization';
 import { screenInfo } from '@/utils/media-query';
 import LeftSidePanel from '@/components/utils/left-side-panel.vue';
@@ -117,12 +119,13 @@ import { Task } from '@/types';
 import AgendaList, { AgendaItem } from '@/components/utils/agenda-list.vue';
 import { DxForm } from 'devextreme-vue/form';
 
-type AppointmentData = {startDate: Date, calendarId?: string};
-type SelectedAppointment = {
-  data: AppointmentData,
-  target: HTMLElement | undefined };
+interface AppointmentData { startDate: Date, calendarId?: string }
+interface SelectedAppointment { data: AppointmentData,
+  target: HTMLElement | undefined }
 
-const schedulerRef = ref<InstanceType<typeof DxScheduler>>();
+// The instance is kept from the initialized event: the instance property of the component
+// keeps the value it had when first read, and it is first read before the widget is created.
+const scheduler = shallowRef<DxSchedulerTypes.InitializedEvent['component']>();
 const tooltipRef = ref<InstanceType<typeof DxTooltip>>();
 const currentDate = ref(new Date());
 const currentView = ref('workWeek');
@@ -135,12 +138,11 @@ const agendaItems = ref<AgendaItem[]>([]);
 const schedulerCurrentDate = ref(new Date());
 
 const resourcesList: Record<string, unknown>[] = defaultCalendarListItems.reduce(
-  (res: Record<string, unknown>[], calendarList: {items: []}) => res.concat(calendarList.items),
+  (res: Record<string, unknown>[], calendarList: { items: [] }) => res.concat(calendarList.items),
   [],
 );
 
 const selectedAppointment = ref<SelectedAppointment | null>(null);
-const rightPanelOpen = ref(false);
 
 const tooltipPosition = computed(() => {
   if (screenInfo.value.isSmall) {
@@ -151,18 +153,18 @@ const tooltipPosition = computed(() => {
   const classList = (appointmentTarget as unknown as HTMLElement[])?.[0]?.classList
     || appointmentTarget?.classList;
 
-  return classList?.contains('dx-list') && rightPanelOpen ? 'left' : 'top';
+  return classList?.contains('dx-list') ? 'left' : 'top';
 });
 
 watchEffect(() => {
   const deps = [tasks.value, currentView.value, schedulerCurrentDate.value, isRightPanelOpen.value];
   if (deps.length) {
-    setTimeout(() => schedulerRef.value?.instance?.repaint());
+    setTimeout(() => scheduler.value?.repaint());
   }
 });
 
 watchEffect(() => {
-  const schedulerInstance = schedulerRef?.value?.instance;
+  const schedulerInstance = scheduler.value;
   const startViewDate = schedulerInstance?.getStartViewDate();
   const endViewDate = schedulerInstance?.getEndViewDate();
 
@@ -174,15 +176,15 @@ watchEffect(() => {
   }
 });
 
-getTasksForScheduler().then((data: Task[]) => {
+void getTasksForScheduler().then((data: Task[]) => {
   tasks.value = new DataSource(data);
 });
 
-function toggleRightPanelOpen(isOpen?: boolean) {
+function toggleRightPanelOpen(isOpen?: boolean): void {
   isRightPanelOpen.value = isOpen || !isRightPanelOpen.value;
 }
 
-function findAllAppointmentsForDay(selectedAppointmentData?: AppointmentData) {
+function findAllAppointmentsForDay(selectedAppointmentData?: AppointmentData): AppointmentData[] {
   if (!tasks.value) {
     return [];
   }
@@ -196,50 +198,56 @@ function findAllAppointmentsForDay(selectedAppointmentData?: AppointmentData) {
   );
 }
 
-function updateAgenda(appointmentData?: AppointmentData) {
+function updateAgenda(appointmentData?: AppointmentData): void {
   agendaItems.value = findAllAppointmentsForDay(appointmentData);
 }
 
-function onCalendarDateChange({ value }: { value: Date }) {
+function onCalendarDateChange({ value }: { value: Date }): void {
   currentDate.value = value;
   updateAgenda({ startDate: currentDate.value });
 }
 
-function showAppointmentCreationForm(appointment?: SelectedAppointment| null) {
-  schedulerRef.value?.instance.showAppointmentPopup(appointment?.data, !appointment);
+function onSchedulerInitialized({ component }: DxSchedulerTypes.InitializedEvent): void {
+  scheduler.value = component;
 }
 
-function onSelectedDateChange(e?: Date) {
+function showAppointmentCreationForm(appointment?: SelectedAppointment | null): void {
+  scheduler.value?.showAppointmentPopup(appointment?.data, !appointment);
+}
+
+function onSelectedDateChange(e?: Date): void {
   const date = e instanceof Date ? e : new Date();
   currentDate.value = date;
   selectedAppointment.value = { data: { startDate: date }, target: undefined };
   updateAgenda({ startDate: date });
 }
 
-function calendarListChanged(selectedCalendars: {id: string}[]) {
+function calendarListChanged(selectedCalendars: { id: string }[]): void {
   const filters = selectedCalendars
-    .flatMap((calendar: {id: string}) => [['calendarId', '=', calendar.id], 'or']).slice(0, -1);
+    .flatMap((calendar: { id: string }) => [['calendarId', '=', calendar.id], 'or']).slice(0, -1);
 
   tasks.value?.filter(filters.length > 0 ? filters : null);
-  tasks.value?.load();
+  void tasks.value?.load();
   updateAgenda({ startDate: currentDate.value });
 }
 
-function onAppointmentFormOpening(e: {form: typeof DxForm, appointmentData: AppointmentData}) {
+function onAppointmentFormOpening(
+  e: { form: typeof DxForm, appointmentData: AppointmentData },
+): void {
   const editor = e.form.getEditor('calendarId');
   if (e.appointmentData.calendarId === undefined) {
     editor.option('value', 0);
   }
 }
 
-function onAppointmentModified(e: {appointmentData: AppointmentData}) {
+function onAppointmentModified(e: { appointmentData: AppointmentData }): void {
   if (e.appointmentData.startDate.toDateString()
     === selectedAppointment.value?.data.startDate.toDateString()) {
     updateAgenda(e.appointmentData);
   }
 }
 
-function onCurrentViewChange(view: string) {
+function onCurrentViewChange(view: string): void {
   currentView.value = view;
 
   if (currentView.value === 'month' && !screenInfo.value.isSmall) {
@@ -250,13 +258,15 @@ function onCurrentViewChange(view: string) {
   }
 }
 
-function onSchedulerOptionChange({ name, value }: {name: string, value: string}) {
+function onSchedulerOptionChange({ name, value }: { name: string, value: string }): void {
   if (name === 'currentView') {
     onCurrentViewChange(value);
   }
 }
 
-function onAppointmentClick(e: {appointmentData: AppointmentData, targetElement: HTMLElement}) {
+function onAppointmentClick(
+  e: { appointmentData: AppointmentData, targetElement: HTMLElement },
+): void {
   const { appointmentData } = e;
   selectedAppointment.value = { data: appointmentData, target: e.targetElement };
 
@@ -267,15 +277,14 @@ function onAppointmentClick(e: {appointmentData: AppointmentData, targetElement:
 }
 
 function onAppointmentTooltipShowing(
-  e: {appointments: {
-      appointmentData: AppointmentData }[],
+  e: { appointments: { appointmentData: AppointmentData }[],
     targetElement: HTMLElement,
-    cancel: boolean},
-) {
+    cancel: boolean },
+): void {
   e.cancel = true;
 
   const { appointmentData } = e.appointments[0];
-  const isAppointmentCollectorClicked = ({ targetElement }: {targetElement: HTMLElement}) => (targetElement as unknown as HTMLElement[])?.[0]?.classList.contains('dx-scheduler-appointment-collector');
+  const isAppointmentCollectorClicked = ({ targetElement }: { targetElement: HTMLElement }): boolean => (targetElement as unknown as HTMLElement[])?.[0]?.classList.contains('dx-scheduler-appointment-collector');
 
   selectedAppointment.value = { data: appointmentData, target: e.targetElement };
 
@@ -287,11 +296,11 @@ function onAppointmentTooltipShowing(
     || isAppointmentCollectorClicked(e)) {
     toggleRightPanelOpen(true);
   } else {
-    tooltipRef.value?.instance.show();
+    void tooltipRef.value?.instance.show();
   }
 }
 
-function onCellClick({ cellData }: {cellData: AppointmentData}) {
+function onCellClick({ cellData }: { cellData: AppointmentData }): void {
   onSelectedDateChange(cellData.startDate);
 
   if (currentView.value === 'month' && cellData) {
@@ -305,18 +314,20 @@ function onCellClick({ cellData }: {cellData: AppointmentData}) {
   }
 }
 
-function showAppointmentTooltip(e: {itemData: AppointmentData, element: HTMLElement}) {
-  schedulerRef.value?.instance.showAppointmentTooltip(e.itemData, e.element);
+function showAppointmentTooltip(e: { itemData: AppointmentData, element: HTMLElement }): void {
+  scheduler.value?.showAppointmentTooltip(e.itemData, e.element);
 }
 
-function editSelectedAppointment() {
+function editSelectedAppointment(): void {
   showAppointmentCreationForm(selectedAppointment.value);
-  tooltipRef.value?.instance.hide();
+  void tooltipRef.value?.instance.hide();
 }
 
-function deleteSelectedAppointment(appointmentData: AppointmentData) {
-  schedulerRef.value?.instance.deleteAppointment(selectedAppointment.value?.data);
-  tooltipRef.value?.instance.hide();
+function deleteSelectedAppointment(appointmentData: AppointmentData): void {
+  if (selectedAppointment.value) {
+    scheduler.value?.deleteAppointment(selectedAppointment.value.data);
+  }
+  void tooltipRef.value?.instance.hide();
   agendaItems.value = findAllAppointmentsForDay(appointmentData);
 }
 </script>

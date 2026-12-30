@@ -94,17 +94,17 @@ const user = ref<UserInfo>();
 
 defineProps<{
   menuToggleEnabled: boolean,
-    title: string,
-    toggleMenuFunc:(e: DxButtonTypes.ClickEvent) => void,
+  title: string,
+  toggleMenuFunc: (e: DxButtonTypes.ClickEvent) => void,
 }>();
 
-auth.getUser().then(({ data }: AuthUser) => {
+void auth.getUser().then(({ data }: AuthUser) => {
   user.value = data as UserInfo;
 });
 
-function onLogoutClick() {
-  auth.logOut();
-  router.push({
+function onLogoutClick(): void {
+  void auth.logOut();
+  void router.push({
     path: '/sign-in',
     query: { redirect: route.path },
   });

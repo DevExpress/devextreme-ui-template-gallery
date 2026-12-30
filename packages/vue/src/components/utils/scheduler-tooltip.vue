@@ -55,7 +55,7 @@ import { computed } from 'vue';
 import { DxButton } from 'devextreme-vue';
 
 const props = withDefaults(defineProps<{
-  selectedAppointmentData: {startDate?: Date},
+  selectedAppointmentData: { startDate?: Date },
 }>(), {
   selectedAppointmentData: () => ({}),
 });

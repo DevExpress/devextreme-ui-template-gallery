@@ -1,5 +1,7 @@
-import { ref } from 'vue';
-import { DashboardContext, ConversationMessage, getAIResponse, ALERT_TIMEOUT } from './dashboard-ai-service';
+import { ref, type Ref } from 'vue';
+import {
+  DashboardContext, ConversationMessage, getAIResponse, ALERT_TIMEOUT,
+} from './dashboard-ai-service';
 
 interface ChatUser {
   id: string;
@@ -17,6 +19,24 @@ interface ChatAlert {
   message: string;
 }
 
+interface ChatAssistant {
+  isPopupVisible: Ref<boolean>;
+  isPinned: Ref<boolean>;
+  messages: Ref<ChatMessage[]>;
+  typingUsers: Ref<ChatUser[]>;
+  alerts: Ref<ChatAlert[]>;
+  isProcessing: Ref<boolean>;
+  currentUser: ChatUser;
+  openPopup: () => void;
+  changePopupVisibility: (visible: boolean) => void;
+  pinChat: () => void;
+  unpinChat: () => void;
+  closeChat: () => void;
+  resetChat: () => void;
+  onPromptClick: (messageText: string) => void;
+  onMessageEntered: (event: { message: Partial<ChatMessage> & Pick<ChatMessage, 'text'> }) => void;
+}
+
 const currentUser: ChatUser = {
   id: 'current-user',
   name: 'You',
@@ -27,7 +47,9 @@ const assistantUser: ChatUser = {
   name: 'AI Assistant',
 };
 
-export function useChatAssistant(context?: { value: DashboardContext | undefined }) {
+export function useChatAssistant(
+  context?: { value: DashboardContext | undefined },
+): ChatAssistant {
   const isPopupVisible = ref(false);
   const isPinned = ref(false);
   const messages = ref<ChatMessage[]>([]);
@@ -36,7 +58,7 @@ export function useChatAssistant(context?: { value: DashboardContext | undefined
   const isProcessing = ref(false);
   const conversationHistory: ConversationMessage[] = [];
 
-  const submitUserMessage = async (messageDraft: Partial<ChatMessage> & Pick<ChatMessage, 'text'>) => {
+  const submitUserMessage = async (messageDraft: Partial<ChatMessage> & Pick<ChatMessage, 'text'>): Promise<void> => {
     const nextUserMessage: ChatMessage = {
       ...messageDraft,
       id: `user-${Date.now()}`,
@@ -55,13 +77,9 @@ export function useChatAssistant(context?: { value: DashboardContext | undefined
 
     try {
       const ctx = context?.value;
-      let responseText: string;
-
-      if (ctx) {
-        responseText = await getAIResponse(conversationHistory, ctx);
-      } else {
-        responseText = 'Dashboard data is not yet available. Please wait for the data to load.';
-      }
+      const responseText = ctx
+        ? await getAIResponse(conversationHistory, ctx)
+        : 'Dashboard data is not yet available. Please wait for the data to load.';
 
       conversationHistory.push({
         role: 'assistant',
@@ -88,42 +106,42 @@ export function useChatAssistant(context?: { value: DashboardContext | undefined
     }
   };
 
-  const openPopup = () => {
+  const openPopup = (): void => {
     isPinned.value = false;
     isPopupVisible.value = true;
   };
 
-  const changePopupVisibility = (visible: boolean) => {
+  const changePopupVisibility = (visible: boolean): void => {
     isPopupVisible.value = visible;
   };
 
-  const pinChat = () => {
+  const pinChat = (): void => {
     isPopupVisible.value = false;
     isPinned.value = true;
   };
 
-  const unpinChat = () => {
+  const unpinChat = (): void => {
     isPinned.value = false;
     isPopupVisible.value = true;
   };
 
-  const closeChat = () => {
+  const closeChat = (): void => {
     isPinned.value = false;
     isPopupVisible.value = false;
   };
 
-  const resetChat = () => {
+  const resetChat = (): void => {
     messages.value = [];
     conversationHistory.length = 0;
     alerts.value = [];
   };
 
-  const onPromptClick = (messageText: string) => {
-    submitUserMessage({ text: messageText });
+  const onPromptClick = (messageText: string): void => {
+    void submitUserMessage({ text: messageText });
   };
 
-  const onMessageEntered = (event: { message: Partial<ChatMessage> & Pick<ChatMessage, 'text'> }) => {
-    submitUserMessage(event.message);
+  const onMessageEntered = (event: { message: Partial<ChatMessage> & Pick<ChatMessage, 'text'> }): void => {
+    void submitUserMessage(event.message);
   };
 
   return {

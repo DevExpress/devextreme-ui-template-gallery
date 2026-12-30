@@ -31,7 +31,7 @@
 <script setup lang="ts">
 import CardMenu from '@/components/library/card-menu.vue';
 
-const menuItems: Array<{ text: string }> = [
+const menuItems: { text: string }[] = [
   { text: 'Configure' },
   { text: 'Remove' },
 ];

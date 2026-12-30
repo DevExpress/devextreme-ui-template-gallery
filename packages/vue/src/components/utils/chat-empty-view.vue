@@ -1,8 +1,12 @@
 <template>
-  <div class="chat-empty-view"
-:aria-label="`${message}. ${prompt}`">
+  <div
+    class="chat-empty-view"
+    :aria-label="`${message}. ${prompt}`"
+  >
     <div class="chat-empty-view__header">
-      <div class="chat-empty-view__title">Ask AI Assistant</div>
+      <div class="chat-empty-view__title">
+        Ask AI Assistant
+      </div>
     </div>
 
     <div class="chat-empty-view__prompts">
@@ -29,9 +33,7 @@ defineProps<{
   prompt: string;
 }>();
 
-defineEmits<{
-  (e: 'prompt-click', messageText: string): void;
-}>();
+defineEmits<(e: 'prompt-click', messageText: string) => void>();
 
 const prompts = [
   {

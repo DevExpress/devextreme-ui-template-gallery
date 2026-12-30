@@ -15,8 +15,10 @@
           orientation="horizontal"
           :separator-size="12"
         >
-          <dx-splitter-item min-size="0"
-:resizable="true">
+          <dx-splitter-item
+            min-size="0"
+            :resizable="true"
+          >
             <div class="analytics-dashboard__pane analytics-dashboard__pane--main">
               <div class="analytics-dashboard__content">
                 <div class="cards compact">
@@ -35,10 +37,12 @@
               </div>
             </div>
           </dx-splitter-item>
-          <dx-splitter-item :size="420"
-:min-size="340"
-max-size="50%"
-:resizable="true">
+          <dx-splitter-item
+            :size="420"
+            :min-size="340"
+            max-size="50%"
+            :resizable="true"
+          >
             <div class="analytics-dashboard__pane analytics-dashboard__pane--chat">
               <chat-card-component
                 :messages="chat.messages.value"
@@ -116,7 +120,7 @@ import {
   getSalesByCategory,
   getSales,
   getSalesByState,
-   
+
 } from 'dx-template-gallery-data';
 import {
   Sales,
@@ -191,7 +195,7 @@ watch(isSmallScreen, (small) => {
   }
 });
 
-const loadData = async (startDate: string, endDate: string) => {
+const loadData = async (startDate: string, endDate: string): Promise<void> => {
   loading.value = true;
 
   await Promise.all([
@@ -206,7 +210,7 @@ const loadData = async (startDate: string, endDate: string) => {
   ]).then(() => { loading.value = false; });
 };
 
-const tabChange = ([startDate, endDate]: string[]) => {
+const tabChange = ([startDate, endDate]: string[]): void => {
   const item = analyticsPanelItems.find(
     (p) => p.value === `${startDate}/${endDate}`,
   );
@@ -214,7 +218,7 @@ const tabChange = ([startDate, endDate]: string[]) => {
     periodName.value = item.text;
   }
   dateRange.value = [startDate, endDate];
-  loadData(startDate, endDate);
+  void loadData(startDate, endDate);
 };
 </script>
 

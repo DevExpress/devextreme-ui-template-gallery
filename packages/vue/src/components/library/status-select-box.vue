@@ -44,12 +44,14 @@ withDefaults(defineProps<{
   modelValue: '',
   editable: true,
   readOnly: false,
+  labelMode: undefined,
+  stylingMode: undefined,
   classList: '',
 });
 
 const emit = defineEmits(['update:modelValue']);
 
-function emitChangedValue(changedData: ValueChangedEvent) {
+function emitChangedValue(changedData: ValueChangedEvent): void {
   emit('update:modelValue', changedData.value);
 }
 </script>

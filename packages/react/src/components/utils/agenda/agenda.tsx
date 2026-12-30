@@ -3,6 +3,7 @@ import React, { useCallback } from 'react';
 
 import List from 'devextreme-react/list';
 import Button from 'devextreme-react/button';
+import { formatDate } from 'devextreme/localization';
 
 import { useScreenSize } from '../../../utils/media-query';
 import { AgendaListItem } from './agenda-list-item';
@@ -16,12 +17,7 @@ export const Agenda = ({
 }) => {
   const { isLarge } = useScreenSize();
 
-  const formattedStartDate =
-    selectedAppointmentData.startDate.toLocaleDateString(undefined, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-    });
+  const formattedStartDate = formatDate(selectedAppointmentData.startDate, 'EE, MMMM d');
 
   const renderListItem = useCallback(
     (item) => {

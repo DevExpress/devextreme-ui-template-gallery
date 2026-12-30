@@ -2,10 +2,14 @@
   <section class="chat-card-component">
     <div class="chat-card-component__header">
       <div class="chat-card-component__title-section">
-        <span class="chat-card-icon dx-icon dx-icon-sparkle"
-aria-hidden />
+        <span
+          class="chat-card-icon dx-icon dx-icon-sparkle"
+          aria-hidden
+        />
         <div class="chat-card-component__title-content">
-          <div class="chat-card-component__title">AI Data Insights</div>
+          <div class="chat-card-component__title">
+            AI Data Insights
+          </div>
         </div>
       </div>
       <div class="chat-card-component__actions">
@@ -66,19 +70,17 @@ import ChatEmptyView from '@/components/utils/chat-empty-view.vue';
 import ChatMessageRender from '@/components/utils/chat-message-render.vue';
 
 defineProps<{
-  messages: Array<unknown>;
+  messages: unknown[];
   currentUser: { id: string; name: string };
-  typingUsers?: Array<unknown>;
-  alerts?: Array<unknown>;
+  typingUsers?: unknown[];
+  alerts?: unknown[];
   isProcessing?: boolean;
 }>();
 
 defineEmits<{
   (e: 'message-entered', event: unknown): void;
   (e: 'prompt-click', messageText: string): void;
-  (e: 'reset-click'): void;
-  (e: 'close-click'): void;
-  (e: 'unpin-click'): void;
+  (e: 'reset-click' | 'close-click' | 'unpin-click'): void;
 }>();
 </script>
 

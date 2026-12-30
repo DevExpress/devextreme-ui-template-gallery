@@ -54,12 +54,8 @@
         <template #default>
           <div class="policy-info">
             By creating an account, you agree to the
-            <router-link :to="props.redirectLink">
-              Terms of Service
-            </router-link> and
-            <router-link :to="props.redirectLink">
-              Privacy Policy
-            </router-link>
+            <router-link :to="props.redirectLink">Terms of Service</router-link> and
+            <router-link :to="props.redirectLink">Privacy Policy</router-link>
           </div>
         </template>
       </dx-item>
@@ -124,7 +120,7 @@ const formData = reactive({
   password: '',
 });
 
-const onSubmit = async () => {
+const onSubmit = async (): Promise<void> => {
   const { email, password } = formData;
   loading.value = true;
 
@@ -132,13 +128,13 @@ const onSubmit = async () => {
   loading.value = false;
 
   if (result.isOk) {
-    router.push(props.buttonLink);
+    void router.push(props.buttonLink);
   } else {
     notify(result.message, 'error', 2000);
   }
 };
 
-function confirmPassword(e: {value: ''}) {
+function confirmPassword(e: { value: '' }): boolean {
   return e.value === formData.password;
 }</script>
 
