@@ -56,11 +56,11 @@
     "vue-eslint-parser": "^9.4.3"
   },
   "dependencies": {
-    "devexpress-gantt": "^4.1.72",
-    "devextreme": "~26.1.6",
-    "devextreme-dist": "~26.1.6",
+    "devexpress-gantt": "^4.1.73",
+    "devextreme": "~26.2.3",
+    "devextreme-dist": "~26.2.3",
     "devextreme-schematics": "^1.17.0",
-    "devextreme-themebuilder": "~26.1.6",
+    "devextreme-themebuilder": "~26.2.3",
     "eslint-config-devextreme": "1.1.6",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8"
